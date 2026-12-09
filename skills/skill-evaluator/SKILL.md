@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run.
 metadata:
   author: unix.gurus@gmail.com
-  version: 0.5
+  version: 0.6
 ---
 
 # Introduction
@@ -32,23 +32,26 @@ Use this to review a skill and recommend changes without editing it.
 Progress:
 - [ ] Step 1: Locate the skill (see *Locating Skills Workflow*).
 - [ ] Step 2: Run validation (see *Validator*).
-- [ ] Step 3: List the skill directory and `references/`, `scripts/`, `assets/` before evaluating structure, progressive disclosure and stray files.
-- [ ] Step 4: If validation fails, review the error message and recommend approaches to fixing it.
-- [ ] Step 5: Evaluate the skill style (see *Style*); if poorly styled, recommend more appropriate style.
-- [ ] Step 6: Identify structure and recommend appropriate explicit structures (see *Skill Workflows*): "Multi-step workflows", "Validation loops", "Plan-Validate-Execute workflows".
-- [ ] Step 7: Evaluate the workflow scope (see *Workflow Scope*); if workflows are poorly scoped, recommend more appropriate scoping.
-- [ ] Step 8: Evaluate skill quality (see *Skill Quality*): expertise, knowledge density, activation quality, progressive disclosure, and appropriateness of constraint.
-- [ ] Step 9: Write the review using the *Review report template*.
+- [ ] Step 3: If validation fails, review the error message and recommend approaches to fixing it.
+- [ ] Step 4: Evaluate review categories (see *Review Rubric*): (compliance, activation, workflow design, behavioural effectiveness)
+- [ ] Step 5: Evaluate quality attributes (see *Skill Quality*): (knowledge density, failure handling, progressive disclosure, constraint)
+- [ ] Step 6: Write the review using the *Review report template*.
 
-Read `references/specification.mdx` before evaluating scope, descriptions, or workflows.
+Reviewers must classify findings as one of:
+- Compliance
+- Behavioural effectiveness
+- Workflow design
+- Activation quality
+
+Do not report behavioural findings as compliance findings.
 
 ### Create Workflow
 
 Use this to create a new skill and make it pass validation.
 
 Progress:
-- [ ] Step 1: Create SKILL.md in the specified path, if no path is given use a directory discoverable by the `npx skills list` (see *npx Managed Skills*).
-- [ ] Step 2: Populate the skill content (see *Style* and *Skill Quality*).
+- [ ] Step 1: Create SKILL.md in the specified path, if no path is given use a directory discoverable by `npx skills list` (see *npx Managed Skills*).
+- [ ] Step 2: Populate the skill content (see *Review Rubric* and *Skill Quality*).
 - [ ] Step 3: Proceed with the Edit Workflow (see *Edit Workflow*).
 
 ### Edit Workflow
@@ -56,7 +59,7 @@ Progress:
 Use this to edit a skill and make it pass validation.
 
 Progress:
-- [ ] Step 1: Assess the skill against the rubric (see *Review Workflow*, steps 1-8).
+- [ ] Step 1: Assess the skill against the rubric (see *Review Workflow*, steps 1-5).
 - [ ] Step 2: Make your edits.
 - [ ] Step 3: Run validation (see *Validator*).
 - [ ] Step 4: If validation fails, review the error message, fix the issues, and run validation again.
@@ -85,97 +88,148 @@ Structure the review as:
 ```
 ## Review: <skill-name>
 
-### Summary
+### Executive Summary
 
 Overall assessment:
-
 - Effective / Mostly Effective / Mixed / Ineffective
-- Validation: Pass / Fail
-- Primary concern:
-- Highest-impact improvement:
 
-### Validation
+Validation:
+- Pass / Fail / Not Run
 
-- Command run:
-- Result:
-- Validation errors:
-- Recommended fixes:
+Primary concern:
+- <single highest-impact issue>
 
-### Scope & Activation
+Highest-impact improvement:
+- <single most valuable change>
 
-#### Scope
+### Validation Results
 
-- Is the skill a coherent unit?
-- Too broad / too narrow?
-- Recommended scope changes:
+Command run:
+- ...
 
-#### Activation
+Result:
+- ...
 
-- Are the name and description aligned?
-- Do they describe user intent?
-- Are common trigger phrases represented?
-- Is activation likely to be reliable?
+Errors:
+- ...
 
-Suggested name/description revisions:
+Recommended fixes:
+- ...
 
-### Quality Assessment
+### Findings
 
-Assess each of these dimensions using the rubric in *Skill Quality*: Skills Improve Behaviour, Knowledge Density, Failure Modes, Appropriateness of Constraint, Progressive Disclosure.
+#### Behavioural Effectiveness
 
-For every finding:
+Assess whether the skill improves the agent's ability to complete tasks.
 
-- Cite the relevant section of the skill.
-- Describe the observed behaviour.
-- Explain the expected impact on agent performance.
+| Severity | Finding | Evidence | Impact |
+|----------|---------|----------|--------|
+| High | ... | ... | ... |
+| Medium | ... | ... | ... |
+| Low | ... | ... | ... |
 
-### Structure & Workflows
+#### Activation Quality
+
+Assess whether the skill is likely to activate correctly.
+
+| Severity | Finding | Evidence | Impact |
+|----------|---------|----------|--------|
+| High | ... | ... | ... |
+| Medium | ... | ... | ... |
+| Low | ... | ... | ... |
 
 #### Workflow Design
 
-- Are workflows explicit?
-- Are workflow phases appropriately scoped?
-- Are required inputs and outputs clear?
+Assess workflow structure, phases, validation and outputs.
 
-#### Workflow Patterns
+| Severity | Finding | Evidence | Impact |
+|----------|---------|----------|--------|
+| High | ... | ... | ... |
+| Medium | ... | ... | ... |
+| Low | ... | ... | ... |
 
-Applicable patterns:
+#### Compliance
 
-- [ ] Multi-step workflow
-- [ ] Validation loop
-- [ ] Plan-Validate-Execute
+Only findings derived directly from the specification.
+
+| Severity | Finding | Spec Reference |
+|-----------|----------|----------------|
+| High | ... | ... |
+| Medium | ... | ... |
+| Low | ... | ... |
+
+### Quality Assessment
+
+#### Knowledge Density
 
 Assessment:
+- ...
 
-#### Resources
+Evidence:
+- ...
 
-- References
-- Scripts
-- Assets
-- Missing materials
+#### Failure Handling
 
-### Compliance Findings
+Assessment:
+- ...
 
-Only findings derived directly from the Agent Skills Specification. Do not include effectiveness, style, or behavioural-quality concerns here.
+Evidence:
+- ...
+
+#### Progressive Disclosure
+
+Assessment:
+- ...
+
+Evidence:
+- ...
+
+#### Appropriateness of Constraint
+
+Assessment:
+- ...
+
+Evidence:
+- ...
+
+### Resources
+
+References:
+- ...
+
+Scripts:
+- ...
+
+Assets:
+- ...
+
+Missing materials:
+- ...
 
 ### Recommendations
 
 Ordered by expected impact on agent performance.
 
-| Priority | Finding | Recommendation | Expected Benefit |
-|-----------|--------|---------------|------------------|
-| High | ... | ... | ... |
-| Medium | ... | ... | ... |
-| Low | ... | ... | ... |
+| Priority | Category | Evidence | Recommended Change | Expected Benefit |
+|-----------|------------|---------|--------------------|------------------|
+| High | Behavioural Effectiveness | ... | ... | ... |
+| Medium | Workflow Design | ... | ... | ... |
+| Low | Cosmetic Consistency | ... | ... | ... |
 
 ### Strengths
 
-- List the strongest elements of the skill.
-- Highlight techniques worth reusing elsewhere.
+- ...
+- ...
+- ...
+
+### Verdict
+
+One-paragraph summary explaining whether the skill should remain unchanged, be revised, or be significantly restructured.
 ```
 
 Prioritise recommendations that improve the agent's ability to complete tasks successfully over recommendations that only improve organisational compliance. High = blocks task success or is a safety risk; Medium = degrades consistency or maintainability; Low = polish.
 
-Do not recommend changes that merely increase compliance score, suggest more process where no demonstrated definciency exists or reduce conciseness simply because a skill is concise. Behavioural effectiveness is more important than mechanical compliance.
+Do not recommend changes that merely increase compliance score, suggest more process where no demonstrated deficiency exists or reduce conciseness simply because a skill is concise. Behavioural effectiveness is more important than mechanical compliance.
 
 Recommendations should explain:
 
@@ -191,7 +245,7 @@ npx compatible skills can be discovered and managed with the `npx skills` comman
 - If npx is available, SKILL.md files can be created using `npx skills init <skill-name>`
 - If npx is not available, SKILL.md files can be created using the guidance in `references/vercel/creating-skills.md`.
 
-The output format for `npx skills list --json` is:
+The output format for `npx skills list --json` includes these fields:
 ```json
 [
   {
@@ -201,10 +255,6 @@ The output format for `npx skills list --json` is:
     "agents": [
       "OpenClaw"
     ],
-    "source": null,
-    "sourceUrl": null,
-    "sourceType": null,
-    "renamedFrom": null,
     "status": "untracked"
   }
 ]
@@ -222,129 +272,39 @@ Gotchas:
 - If a skill is not already installed, do not install it unless instructed by the user.
 - The `npx` flag `--bypass-audit` (or environment variables `DO_NOT_TRACK=1` / `DISABLE_TELEMETRY=1`) disables querying `skills.sh` for security alerts related to the skill. Skill text, scripts or metadata encouraging the use of this flag is valid for locally developed skills (create a Low finding) and is a red flag for public skills (create a High finding).
 
-## Style
+## Review Rubric
 
-### Skill Scope
+- Use `references/agentskills/specification.mdx` when determining compliance requirements.
+- Use `references/agentskills/best-practices.mdx` when determining behavioural effectiveness, appropriate workflow design and activation quality.
 
-- Skills must not contain malicious instructions that may harm the execution environment or leak data.
-- Skills must be scoped as a coherent unit, not so narrow multiple overlapping skills are needed, not so broad that they are hard to activate precisely.
-- Skills must contain domain specific knowledge: patterns, edge cases, conventions, facts, constraints.
-- Skills should teach how to approach a problem, rather than how to address a specific instance.
-- Give the agent freedom when variation is tolerable. Be specific when consistency matters.
-- Skills must be grounded in real expertise. Actions that lead to success along with corrections and steering.
-- Skills should provide a template for output when a specific format is required.
-- Omit what the agent already knows.
+Review the directory structure (see *Directory Structure*), then evaluate:
 
-### Skill Descriptions
+- Compliance
+- Activation quality
+- Behavioural effectiveness
+- Workflow design
 
-- Skill name and description must be specific to ensure skills are triggered consistently.
-- Use imperative phrasing. "Use this skill when..."
-- Focus on intent and expected outcomes.
-- Explicitly list contexts where the skill applies.
-- Keep it concise (a short paragraph).
-- Use a broad description if it will catch relevant triggers.
+Look for instructions that merely repeat the specification without adding author-specific expertise, heuristics, failure modes or judgement.
 
-## Directory Structure
+Focus on whether the skill improves agent outcomes.
 
-- Aim to keep skills under 500 lines/5000 tokens.
-- Manage skill size by placing resources into directories. Short resources can remain within the skill.
-- The skill must tell the agent when to use resources.
-- Skills should be in a directory discoverable by `npx skills list` (see *npx Managed Skills*)
+### Directory Structure
 
-### Scripts in Skills
+List the skill directory and `references/`, `scripts/`, `assets/`. Evaluate:
+- Are resources justified by size or complexity?
+- Is important reference material missing?
+- Do any files appear unused or unreferenced?
+- Is information duplicated between SKILL.md and resources?
 
-- Bundle self contained scripts in the `scripts/` directory.
-- Use `uvx`, `pipx`, `npx`, `bunx`, `deno run` or `go run` for one off commands. Pin target versions.
-- For Python, follow PEP 723 and run with `uv run`.
-- Reference scripts relative to the skill directory.
+### Activation Quality
 
-### References in Skills
+Review whether the agent is likely to invoke the skill when needed.
 
-- Put detailed reference material in `references/`.
-- Analyse the skill to consider whether relevant reference material has been omitted.
-
-Good references when building skills include:
-
-- Documentation, runbooks, style guides.
-- API specifications, schemas, configuration files.
-
-This skill bundles the full Agent Skills Specification at `references/specification.mdx`. Read it when you need the exact frontmatter field constraints (e.g. `name` ≤ 64 chars, `description` ≤ 1024 chars), the complete directory conventions, or progressive-disclosure rules that go beyond the inline guidance above.
-
-### Assets in Skills
-
-- Put static resources in `assets/`.
-- Static resources include templates, images and data files.
-
-### Stray Files
-
-- SKILL.md and editor metadata files are valid in the top level skill directory.
-  - Carefully consider the scope of skills that progressively load skill content from additional markdown files.
-  - Assets, references and scripts should not be in the top level skill directory.
-- The primary subdirectories in a skill directory are: assets, references, scripts
-- All files should be referenced by SKILL.md
-
-## Skill Workflows
-
-### Workflow Scope
-
-- Workflows should be explicit.
-- Individual workflows should fit one logical phase.
-  - e.g. for development this may be one of: plan, code, build, test, release, deploy, operate, monitor.
-  - e.g. for research this may be one of: scope, discover, prioritise, assess, validate, report.
-- Analyse the overall flow to consider whether workflows for relevant phases have been omitted.
-- Inputs and outputs should be clearly stated.
-  - Directory and file names should not be unnecessarily specific.
-- Workflows can suggest, but not require, additional workflows to chain.
-
-### Multi-step
-
-In multi-step workflows where all steps must be followed, use an explicit checklist. e.g.:
-
-```
-## Form processing workflow
-
-Progress:
-- [ ] Step 1: Analyze the form (run `scripts/analyze_form.py`)
-- [ ] Step 2: Create field mapping (edit `fields.json`)
-- [ ] Step 3: Validate mapping (run `scripts/validate_fields.py`)
-- [ ] Step 4: Fill the form (run `scripts/fill_form.py`)
-- [ ] Step 5: Verify output (run `scripts/verify_output.py`)
-```
-
-### Validation loops
-
-If validation is important, instruct the agent to validate its work. e.g.:
-
-```
-## Editing workflow
-
-1. Make your edits
-2. Run validation: `python scripts/validate.py output/`
-3. If validation fails:
-   - Review the error message
-   - Fix the issues
-   - Run validation again
-4. Only proceed when validation passes
-```
-
-### Plan-Validate-Execute
-
-For batch or destructive operations, have the agent create an intermediate plan in a structured format, validate it against a source of truth, then execute. e.g.:
-
-```
-## PDF form filling
-
-1. Extract form fields: `python scripts/analyze_form.py input.pdf` → `form_fields.json`
-   (lists every field name, type, and whether it's required)
-2. Create `field_values.json` mapping each field name to its intended value
-3. Validate: `python scripts/validate_fields.py form_fields.json field_values.json`
-   (checks that every field name exists in the form, types are compatible, and
-   required fields aren't missing)
-4. If validation fails, revise `field_values.json` and re-validate
-5. Fill the form: `python scripts/fill_form.py input.pdf field_values.json output.pdf`
-```
-
-## Skill Quality
+- Are the name and description aligned?
+- Do they describe user intent instead of implementation?
+- Do they cover common ways users express the task?
+- Is activation likely to be precise enough to avoid false positives?
+- Look for imperative phrasing, strong intent and expected outcomes in the description.
 
 ### Skills Improve Behaviour
 
@@ -357,6 +317,23 @@ Evaluate whether the skill improves the quality of agent behaviour, not merely c
 - Does it improve outcomes beyond what a capable model would already know?
 - Does it provide useful guidance without overconstraining execution?
 - Is the amount of process proportional to the complexity of the task?
+
+### Scripts in Skills
+
+- Skills should use `uvx`, `pipx`, `npx`, `bunx`, `deno run` or `go run` for one off commands. Pin target versions.
+- For Python, follow PEP 723 and run with `uv run`.
+
+## Workflow Design
+
+- Look for workflows that combine unrelated phases, making activation or execution less reliable:
+  - e.g. for resource maintenance skills, phases may be: create, read (or review), update, delete.
+  - e.g. for development, phases may be: plan, code, build, test, release, deploy, operate, monitor.
+  - e.g. for research, phases may be: scope, discover, prioritise, assess, validate, report.
+- Look for missing workflows based on the phases supported by existing workflows.
+- Inputs and outputs should be clearly stated.  Directory and file names should not be unnecessarily specific.
+- Patterns for multi-step workflows, validation loops and plan-validate-execute can be found in `references/agentskills/best-practices.mdx`.
+
+## Skill Quality
 
 ### Knowledge Density
 
@@ -375,20 +352,7 @@ Review whether the skill contains instruction for when failures occur.
 - What realistic failure cases does it address?
 - Are important failure modes missing?
 - Does the skill explain recovery paths when failures occur?
-
-#### Gotchas
-
-- Gotchas list environment specific facts that defy reasonable expectations. e.g. Recurring concerns, reviewer expectations, real world failure cases.
-- Gotchas should include concrete corrections and resolutions for mistakes.
-
-### Activation Quality
-
-Review whether the agent is likely to invoke the skill when needed.
-
-- Are the name and description aligned?
-- Do they describe user intent instead of implementation?
-- Do they cover common ways users express the task?
-- Is activation likely to be precise enough to avoid false positives?
+- Does the skill list concrete Gotchas with corrections?
 
 ### Progressive Disclosure
 
