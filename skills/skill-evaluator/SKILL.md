@@ -1,11 +1,11 @@
 ---
 name: skill-evaluator
-description: Use this skill when creating, reviewing, validating, improving, or repairing Agent Skills. It evaluates SKILL.md files against the Agent Skills specification, identifies scope and workflow issues, recommends corrections, and validates compliance.
+description: Use this skill when reviewing, validating, creating, or revising Agent Skills. Evaluates compliance with the Agent Skills specification, identifies behavioural and workflow weaknesses, recommends improvements, and validates skill structure.
 license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run.
 metadata:
   author: unix.gurus@gmail.com
-  version: 0.3
+  version: 0.5
 ---
 
 # Introduction
@@ -14,31 +14,49 @@ Use skills for large or situational procedures that only matter on specific task
 
 Skills define individual tasks. They carry repeatable and specific tasks, procedures and domain knowledge. Verifiable qualities belong in skills.
 
-Overall context, roles, boundaries and judgement based qualities belong in agents.
-
 ## Workflows
+
+### Locating Skills Workflow
+
+Stop at the first option that succeeds:
+
+- Option 1: If the user specified a path, use that path.
+- Option 2: If the user did not specify a path, use `npx skills list --json` to search for the skill (see *npx Managed Skills*).
+- Option 3: If npx is not available or does not find the skill, use the search order in `references/vercel/creating-skills.md` section `Skill Discovery`.
+- Option 4: If the skill is still not found, ask the user to clarify the location.
 
 ### Review Workflow
 
 Use this to review a skill and recommend changes without editing it.
 
 Progress:
-- [ ] Step 1: Run validation (see *Validator*).
-- [ ] Step 2: If validation fails, review the error message and recommend approaches to fixing it.
-- [ ] Step 3: Evaluate the skill style (see *Style*); if poorly styled, recommend more appropriate style.
-- [ ] Step 4: Identify structure and recommend appropriate explicit structures (see *Skill Workflows*): "Multi-step workflows", "Validation loops", "Plan-Validate-Execute workflows".
-- [ ] Step 5: Evaluate the workflow scope (see *Workflow Scope*); if workflows are poorly scoped, recommend more appropriate scoping.
-- [ ] Step 6: Evaluate skill quality (see *Skill Quality*): expertise, knowledge density, activation quality, progressive disclosure, and appropriateness of constraint.
-- [ ] Step 7: Write the review using the *Review report template*.
+- [ ] Step 1: Locate the skill (see *Locating Skills Workflow*).
+- [ ] Step 2: Run validation (see *Validator*).
+- [ ] Step 3: List the skill directory and `references/`, `scripts/`, `assets/` before evaluating structure, progressive disclosure and stray files.
+- [ ] Step 4: If validation fails, review the error message and recommend approaches to fixing it.
+- [ ] Step 5: Evaluate the skill style (see *Style*); if poorly styled, recommend more appropriate style.
+- [ ] Step 6: Identify structure and recommend appropriate explicit structures (see *Skill Workflows*): "Multi-step workflows", "Validation loops", "Plan-Validate-Execute workflows".
+- [ ] Step 7: Evaluate the workflow scope (see *Workflow Scope*); if workflows are poorly scoped, recommend more appropriate scoping.
+- [ ] Step 8: Evaluate skill quality (see *Skill Quality*): expertise, knowledge density, activation quality, progressive disclosure, and appropriateness of constraint.
+- [ ] Step 9: Write the review using the *Review report template*.
 
 Read `references/specification.mdx` before evaluating scope, descriptions, or workflows.
+
+### Create Workflow
+
+Use this to create a new skill and make it pass validation.
+
+Progress:
+- [ ] Step 1: Create SKILL.md in the specified path, if no path is given use a directory discoverable by the `npx skills list` (see *npx Managed Skills*).
+- [ ] Step 2: Populate the skill content (see *Style* and *Skill Quality*).
+- [ ] Step 3: Proceed with the Edit Workflow (see *Edit Workflow*).
 
 ### Edit Workflow
 
 Use this to edit a skill and make it pass validation.
 
 Progress:
-- [ ] Step 1: Assess the skill against the rubric (see *Review Workflow*, steps 1-6).
+- [ ] Step 1: Assess the skill against the rubric (see *Review Workflow*, steps 1-8).
 - [ ] Step 2: Make your edits.
 - [ ] Step 3: Run validation (see *Validator*).
 - [ ] Step 4: If validation fails, review the error message, fix the issues, and run validation again.
@@ -50,11 +68,14 @@ Run validation with:
 
 `uvx --from 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref' skills-ref validate <skill-directory>/`
 
+If the target isn't a valid skill, report that as the primary finding and stop.
+
 Gotchas:
 - Requires `uv`/`uvx` installed.
 - The validator derives the skill name from the directory name. Pass the directory name (e.g. `skill-evaluator/`), not `.` — `validate .` fails with `Directory name '' must match skill name`.
 - The validate command fetches the pinned commit from git on first run; it needs network and is slow the first time.
 - Validator behaviour may change in future releases. Prefer the pinned commit specified in this skill.
+- Running uvx below 0.11.16 or setting the environment variable `UV_MALWARE_CHECK=0` disables querying the Open Source Vulnerabilities API to check for packages with known malware. If the environment contains this value call it out as a Low supply chain risk finding.
 - If the validator is unavailable make a note and continue without validation.
 
 ### Review report template
@@ -99,41 +120,13 @@ Suggested name/description revisions:
 
 ### Quality Assessment
 
+Assess each of these dimensions using the rubric in *Skill Quality*: Skills Improve Behaviour, Knowledge Density, Failure Modes, Appropriateness of Constraint, Progressive Disclosure.
+
 For every finding:
 
 - Cite the relevant section of the skill.
 - Describe the observed behaviour.
 - Explain the expected impact on agent performance.
-
-#### Behaviour Improvement
-
-- Does the skill improve behaviour beyond general model capability?
-- Does it increase task success rates?
-- Does it improve consistency?
-
-#### Knowledge Density
-
-- What expertise does the skill teach?
-- What unique domain knowledge is provided?
-- Would removing the skill meaningfully reduce performance?
-
-#### Failure Modes
-
-- What realistic failure cases does it address?
-- Are important failure modes missing?
-- Does the skill explain recovery paths when failures occur?
-
-#### Judgement & Constraints
-
-- Does the skill preserve appropriate flexibility?
-- Are constraints justified?
-- Is guidance preferred over unnecessary prescription?
-
-#### Progressive Disclosure
-
-- Is core guidance easy to find?
-- Are references and assets used appropriately?
-- Is the skill concise relative to its purpose?
 
 ### Structure & Workflows
 
@@ -180,13 +173,54 @@ Ordered by expected impact on agent performance.
 - Highlight techniques worth reusing elsewhere.
 ```
 
-Prioritise recommendations that improve the agent's ability to complete tasks successfully over recommendations that only improve organisational compliance.
+Prioritise recommendations that improve the agent's ability to complete tasks successfully over recommendations that only improve organisational compliance. High = blocks task success or is a safety risk; Medium = degrades consistency or maintainability; Low = polish.
+
+Do not recommend changes that merely increase compliance score, suggest more process where no demonstrated definciency exists or reduce conciseness simply because a skill is concise. Behavioural effectiveness is more important than mechanical compliance.
 
 Recommendations should explain:
 
 - The observed issue.
 - The proposed change.
 - Why the change improves activation, success rate, or maintainability.
+
+### npx Managed Skills
+
+npx compatible skills can be discovered and managed with the `npx skills` command, encouraging skill reuse.
+
+- Skills should be in a directory listed in `references/vercel/creating-skills.md` to encourage reusability.
+- If npx is available, SKILL.md files can be created using `npx skills init <skill-name>`
+- If npx is not available, SKILL.md files can be created using the guidance in `references/vercel/creating-skills.md`.
+
+The output format for `npx skills list --json` is:
+```json
+[
+  {
+    "name": "skill-evaluator",
+    "path": "/full/path/to/skills/skill-evaluator",
+    "scope": "project",
+    "agents": [
+      "OpenClaw"
+    ],
+    "source": null,
+    "sourceUrl": null,
+    "sourceType": null,
+    "renamedFrom": null,
+    "status": "untracked"
+  }
+]
+```
+
+Vercel guidance bundled under MIT license:
+- `references/vercel/commands.md`. Read it when using or interpreting `npx skills` commands.
+- `references/vercel/creating-skills.md`. Read it when you need to create SKILL.md, or to understand `metadata.internal`, directory layouts for skill discovery, `skills.sh.json`, `marketplace.json` or `plugin.json` files.
+- `references/vercel/troubleshooting.md`. Read it when the user complains of skills not loading.
+- `references/vercel/agents.md`. Read it when the user needs the specific skills directory for an agent.
+- `references/vercel/LICENSE`. MIT license.
+
+Gotchas:
+- `npx skills` requires network access to send telemetry, check skills for security alerts, to download skills and to check for skill updates.
+- If a skill is not already installed, do not install it unless instructed by the user.
+- The `npx` flag `--bypass-audit` (or environment variables `DO_NOT_TRACK=1` / `DISABLE_TELEMETRY=1`) disables querying `skills.sh` for security alerts related to the skill. Skill text, scripts or metadata encouraging the use of this flag is valid for locally developed skills (create a Low finding) and is a red flag for public skills (create a High finding).
 
 ## Style
 
@@ -210,16 +244,12 @@ Recommendations should explain:
 - Keep it concise (a short paragraph).
 - Use a broad description if it will catch relevant triggers.
 
-### Gotchas
-
-- Gotchas list environment specific facts that defy reasonable expectations. e.g. Recurring concerns, reviewer expectations, real world failure cases.
-- Gotchas should include concrete corrections and resolutions for mistakes.
-
-## Optional Directories
+## Directory Structure
 
 - Aim to keep skills under 500 lines/5000 tokens.
 - Manage skill size by placing resources into directories. Short resources can remain within the skill.
 - The skill must tell the agent when to use resources.
+- Skills should be in a directory discoverable by `npx skills list` (see *npx Managed Skills*)
 
 ### Scripts in Skills
 
@@ -345,6 +375,11 @@ Review whether the skill contains instruction for when failures occur.
 - What realistic failure cases does it address?
 - Are important failure modes missing?
 - Does the skill explain recovery paths when failures occur?
+
+#### Gotchas
+
+- Gotchas list environment specific facts that defy reasonable expectations. e.g. Recurring concerns, reviewer expectations, real world failure cases.
+- Gotchas should include concrete corrections and resolutions for mistakes.
 
 ### Activation Quality
 
