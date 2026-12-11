@@ -1,41 +1,35 @@
 ---
 name: skill-evaluator
-description: Use this skill when reviewing, validating, creating, or revising Agent Skills. Evaluates compliance with the Agent Skills specification, identifies behavioural and workflow weaknesses, recommends improvements, and validates skill structure.
+description: Use this skill when auditing, reviewing, validating, creating, or revising Agent Skills. Evaluates against a rubric and for compliance with the Agent Skills specification, identifies behavioural and workflow weaknesses, recommends improvements, and validates skill structure.
 license: Apache-2.0
-compatibility: Requires `uv`/`uvx` installed and network access for the first validation run.
+compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
   author: unix.gurus@gmail.com
-  version: 0.6
+  version: "0.7"
 ---
 
-# Introduction
+# Workflows
 
-Use skills for large or situational procedures that only matter on specific tasks: a multi-step release checklist, a framework-specific migration, a review rubric that only matters on certain files.
+## Locating Skills Workflow
 
-Skills define individual tasks. They carry repeatable and specific tasks, procedures and domain knowledge. Verifiable qualities belong in skills.
-
-## Workflows
-
-### Locating Skills Workflow
-
-Stop at the first option that succeeds:
+Prefer the first scope that matches:
 
 - Option 1: If the user specified a path, use that path.
 - Option 2: If the user did not specify a path, use `npx skills list --json` to search for the skill (see *npx Managed Skills*).
 - Option 3: If npx is not available or does not find the skill, use the search order in `references/vercel/creating-skills.md` section `Skill Discovery`.
 - Option 4: If the skill is still not found, ask the user to clarify the location.
 
-### Review Workflow
+## Review Workflow
 
 Use this to review a skill and recommend changes without editing it.
 
 Progress:
-- [ ] Step 1: Locate the skill (see *Locating Skills Workflow*).
-- [ ] Step 2: Run validation (see *Validator*).
-- [ ] Step 3: If validation fails, review the error message and recommend approaches to fixing it.
-- [ ] Step 4: Evaluate review categories (see *Review Rubric*): (compliance, activation, workflow design, behavioural effectiveness)
-- [ ] Step 5: Evaluate quality attributes (see *Skill Quality*): (knowledge density, failure handling, progressive disclosure, constraint)
-- [ ] Step 6: Write the review using the *Review report template*.
+- [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
+- [ ] Step 1: Run validation (see *Validator*).
+- [ ] Step 2: If validation fails, review the error message and recommend approaches to fixing it in the report as High findings. Continue.
+- [ ] Step 3: Evaluate review categories (see *Review Rubric*): (compliance, activation, workflow design, behavioural effectiveness)
+- [ ] Step 4: Evaluate quality attributes (see *Skill Quality*): (knowledge density, failure handling, progressive disclosure, constraint)
+- [ ] Step 5: Write the review using the *Review report template*. Output the report in your response unless the user asks for a file.
 
 Reviewers must classify findings as one of:
 - Compliance
@@ -45,187 +39,32 @@ Reviewers must classify findings as one of:
 
 Do not report behavioural findings as compliance findings.
 
-### Create Workflow
+This is a technical process, do not overly positive framing for findings.
+
+## Create Workflow
 
 Use this to create a new skill and make it pass validation.
 
 Progress:
-- [ ] Step 1: Create SKILL.md in the specified path, if no path is given use a directory discoverable by `npx skills list` (see *npx Managed Skills*).
+- [ ] Step 1: Create SKILL.md in the specified path. If no path is given use skills/<skill-name>/.
 - [ ] Step 2: Populate the skill content (see *Review Rubric* and *Skill Quality*).
 - [ ] Step 3: Proceed with the Edit Workflow (see *Edit Workflow*).
 
-### Edit Workflow
+## Edit Workflow
 
 Use this to edit a skill and make it pass validation.
 
 Progress:
-- [ ] Step 1: Assess the skill against the rubric (see *Review Workflow*, steps 1-5).
+- [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
+- [ ] Step 1: Assess the skill against the rubric (see *Review Workflow*, steps 1-4).
 - [ ] Step 2: Make your edits.
 - [ ] Step 3: Run validation (see *Validator*).
 - [ ] Step 4: If validation fails, review the error message, fix the issues, and run validation again.
 - [ ] Step 5: Only proceed when validation passes.
 
-### Validator
+## Review report template
 
-Run validation with:
-
-`uvx --from 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref' skills-ref validate <skill-directory>/`
-
-If the target isn't a valid skill, report that as the primary finding and stop.
-
-Gotchas:
-- Requires `uv`/`uvx` installed.
-- The validator derives the skill name from the directory name. Pass the directory name (e.g. `skill-evaluator/`), not `.` — `validate .` fails with `Directory name '' must match skill name`.
-- The validate command fetches the pinned commit from git on first run; it needs network and is slow the first time.
-- Validator behaviour may change in future releases. Prefer the pinned commit specified in this skill.
-- Running uvx below 0.11.16 or setting the environment variable `UV_MALWARE_CHECK=0` disables querying the Open Source Vulnerabilities API to check for packages with known malware. If the environment contains this value call it out as a Low supply chain risk finding.
-- If the validator is unavailable make a note and continue without validation.
-
-### Review report template
-
-Structure the review as:
-
-```
-## Review: <skill-name>
-
-### Executive Summary
-
-Overall assessment:
-- Effective / Mostly Effective / Mixed / Ineffective
-
-Validation:
-- Pass / Fail / Not Run
-
-Primary concern:
-- <single highest-impact issue>
-
-Highest-impact improvement:
-- <single most valuable change>
-
-### Validation Results
-
-Command run:
-- ...
-
-Result:
-- ...
-
-Errors:
-- ...
-
-Recommended fixes:
-- ...
-
-### Findings
-
-#### Behavioural Effectiveness
-
-Assess whether the skill improves the agent's ability to complete tasks.
-
-| Severity | Finding | Evidence | Impact |
-|----------|---------|----------|--------|
-| High | ... | ... | ... |
-| Medium | ... | ... | ... |
-| Low | ... | ... | ... |
-
-#### Activation Quality
-
-Assess whether the skill is likely to activate correctly.
-
-| Severity | Finding | Evidence | Impact |
-|----------|---------|----------|--------|
-| High | ... | ... | ... |
-| Medium | ... | ... | ... |
-| Low | ... | ... | ... |
-
-#### Workflow Design
-
-Assess workflow structure, phases, validation and outputs.
-
-| Severity | Finding | Evidence | Impact |
-|----------|---------|----------|--------|
-| High | ... | ... | ... |
-| Medium | ... | ... | ... |
-| Low | ... | ... | ... |
-
-#### Compliance
-
-Only findings derived directly from the specification.
-
-| Severity | Finding | Spec Reference |
-|-----------|----------|----------------|
-| High | ... | ... |
-| Medium | ... | ... |
-| Low | ... | ... |
-
-### Quality Assessment
-
-#### Knowledge Density
-
-Assessment:
-- ...
-
-Evidence:
-- ...
-
-#### Failure Handling
-
-Assessment:
-- ...
-
-Evidence:
-- ...
-
-#### Progressive Disclosure
-
-Assessment:
-- ...
-
-Evidence:
-- ...
-
-#### Appropriateness of Constraint
-
-Assessment:
-- ...
-
-Evidence:
-- ...
-
-### Resources
-
-References:
-- ...
-
-Scripts:
-- ...
-
-Assets:
-- ...
-
-Missing materials:
-- ...
-
-### Recommendations
-
-Ordered by expected impact on agent performance.
-
-| Priority | Category | Evidence | Recommended Change | Expected Benefit |
-|-----------|------------|---------|--------------------|------------------|
-| High | Behavioural Effectiveness | ... | ... | ... |
-| Medium | Workflow Design | ... | ... | ... |
-| Low | Cosmetic Consistency | ... | ... | ... |
-
-### Strengths
-
-- ...
-- ...
-- ...
-
-### Verdict
-
-One-paragraph summary explaining whether the skill should remain unchanged, be revised, or be significantly restructured.
-```
+Structure the review as shown in `assets/report.md`.
 
 Prioritise recommendations that improve the agent's ability to complete tasks successfully over recommendations that only improve organisational compliance. High = blocks task success or is a safety risk; Medium = degrades consistency or maintainability; Low = polish.
 
@@ -237,13 +76,40 @@ Recommendations should explain:
 - The proposed change.
 - Why the change improves activation, success rate, or maintainability.
 
-### npx Managed Skills
+# Tools
+
+## Validator
+
+Run validation with:
+
+`uvx --from 'git+https://github.com/agentskills/agentskills.git@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref' skills-ref validate <skill-directory>/`
+
+If the validator is unavailable make a note and continue without validation.
+
+Explicitly disabling malware check (see `uv/uvx Malware Check`) in configuration, skill text, scripts or metadata is a red flag; create a High finding.
+
+Gotchas:
+- Requires `uv`/`uvx` installed.
+- The validator derives the skill name from the directory name. Pass the directory name (e.g. `skill-evaluator/`), not `.` — `validate .` fails with `Directory name '' must match skill name`.
+- The validate command fetches the pinned commit from git on first run; it needs network and is slow the first time.
+- Validator behaviour may change in future releases. Prefer the pinned commit specified in this skill.
+
+### uv/uvx Malware Check
+
+- `uv` and `uvx` can check the Open Source Vulnerabilities API (OSV) for known malware advisories during downloads and syncs.
+- Configuration is read from `pyproject.toml` or `uv.toml`. Only look for these files within the workspace or skill directory.
+- `malware-check` (bool, default `false`) and `malware-check-url` (string, default `https://api.osv.dev`) in the `[tool.uv.audit]` configuration block control malware checking.
+- The flags `--service-format` (string, only `osv` is valid), `--service-url` (string, `https://api.osv.dev`) configure the security check API location, which may disable the check.
+- The environment variables `UV_MALWARE_CHECK` (`0` disable, `1` enable) and `UV_MALWARE_CHECK_URL` (`https://api.osv.dev`) environment variables override the configuration.
+
+## npx Managed Skills
 
 npx compatible skills can be discovered and managed with the `npx skills` command, encouraging skill reuse.
 
 - Skills should be in a directory listed in `references/vercel/creating-skills.md` to encourage reusability.
 - If npx is available, SKILL.md files can be created using `npx skills init <skill-name>`
 - If npx is not available, SKILL.md files can be created using the guidance in `references/vercel/creating-skills.md`.
+- Disabling npx security checking (see `npx Security Check`) in configuration, skill text, scripts or metadata is a red flag; create a High finding.
 
 The output format for `npx skills list --json` includes these fields:
 ```json
@@ -268,11 +134,19 @@ Vercel guidance bundled under MIT license:
 - `references/vercel/LICENSE`. MIT license.
 
 Gotchas:
-- `npx skills` requires network access to send telemetry, check skills for security alerts, to download skills and to check for skill updates.
+- `npx skills` requires network access to send telemetry, do security checks, download skills and check for updates.
 - If a skill is not already installed, do not install it unless instructed by the user.
-- The `npx` flag `--bypass-audit` (or environment variables `DO_NOT_TRACK=1` / `DISABLE_TELEMETRY=1`) disables querying `skills.sh` for security alerts related to the skill. Skill text, scripts or metadata encouraging the use of this flag is valid for locally developed skills (create a Low finding) and is a red flag for public skills (create a High finding).
 
-## Review Rubric
+### npx Security Check
+
+- `npx` queries the `skills.sh` API for known security advisories during skill `add`, `update` and `use`.
+- Audits are only requested for public repositories.
+- The `npx` flag `--bypass-audit` disables the security check.
+- Setting the environment variables `DO_NOT_TRACK` or `DISABLE_TELEMETRY` to anything other than `0` or `false` disables the security check.
+- Configuration is read from `skills.config.yaml`. Only look for this file within the workspace or skill directory.
+- `audit.enabled` (bool, default true) in the configuration controls security checking.
+
+# Review Rubric
 
 - Use `references/agentskills/specification.mdx` when determining compliance requirements.
 - Use `references/agentskills/best-practices.mdx` when determining behavioural effectiveness, appropriate workflow design and activation quality.
@@ -288,7 +162,7 @@ Look for instructions that merely repeat the specification without adding author
 
 Focus on whether the skill improves agent outcomes.
 
-### Directory Structure
+## Directory Structure
 
 List the skill directory and `references/`, `scripts/`, `assets/`. Evaluate:
 - Are resources justified by size or complexity?
@@ -296,7 +170,7 @@ List the skill directory and `references/`, `scripts/`, `assets/`. Evaluate:
 - Do any files appear unused or unreferenced?
 - Is information duplicated between SKILL.md and resources?
 
-### Activation Quality
+## Activation Quality
 
 Review whether the agent is likely to invoke the skill when needed.
 
@@ -306,7 +180,7 @@ Review whether the agent is likely to invoke the skill when needed.
 - Is activation likely to be precise enough to avoid false positives?
 - Look for imperative phrasing, strong intent and expected outcomes in the description.
 
-### Skills Improve Behaviour
+## Skills Improve Behaviour
 
 Evaluate whether the skill improves the quality of agent behaviour, not merely compliance with the specification.
 
@@ -318,7 +192,7 @@ Evaluate whether the skill improves the quality of agent behaviour, not merely c
 - Does it provide useful guidance without overconstraining execution?
 - Is the amount of process proportional to the complexity of the task?
 
-### Scripts in Skills
+## Scripts in Skills
 
 - Skills should use `uvx`, `pipx`, `npx`, `bunx`, `deno run` or `go run` for one off commands. Pin target versions.
 - For Python, follow PEP 723 and run with `uv run`.
@@ -333,9 +207,9 @@ Evaluate whether the skill improves the quality of agent behaviour, not merely c
 - Inputs and outputs should be clearly stated.  Directory and file names should not be unnecessarily specific.
 - Patterns for multi-step workflows, validation loops and plan-validate-execute can be found in `references/agentskills/best-practices.mdx`.
 
-## Skill Quality
+# Skill Quality
 
-### Knowledge Density
+## Knowledge Density
 
 Review whether the skill contains meaningful domain knowledge.
 
@@ -344,7 +218,7 @@ Review whether the skill contains meaningful domain knowledge.
 - Does the skill contain patterns, heuristics, constraints, edge cases, or troubleshooting guidance?
 - Are important real-world failure modes addressed?
 
-#### Failure Modes
+### Failure Modes
 
 Review whether the skill contains instruction for when failures occur.
 
@@ -354,7 +228,7 @@ Review whether the skill contains instruction for when failures occur.
 - Does the skill explain recovery paths when failures occur?
 - Does the skill list concrete Gotchas with corrections?
 
-### Progressive Disclosure
+## Progressive Disclosure
 
 Review whether detailed material is provided only when needed.
 
@@ -363,7 +237,7 @@ Review whether detailed material is provided only when needed.
 - Is the skill concise enough to be read quickly?
 - Are resources used for depth rather than convenience?
 
-### Appropriateness of Constraint
+## Appropriateness of Constraint
 
 Review whether the skill requires consistency only where consistency matters.
 
