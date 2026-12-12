@@ -8,6 +8,9 @@ Overall assessment:
 Validation:
 - Pass / Fail / Not Run
 
+Score:
+- <n.n>/10 (<band>) — <vector string>
+
 Primary concern:
 - <single highest-impact issue>
 
@@ -27,6 +30,28 @@ Errors:
 
 Recommended fixes:
 - ...
+
+### Score
+
+Skill Quality Score. Anchors and bands: `references/scoring.md`.
+
+| Metric | Value | Evidence |
+|--------|-------|----------|
+| Activation (AC) | 0-3 | ... |
+| Workflow (WF) | 0-3 | ... |
+| Behavioural effectiveness (BE) | 0-3 | ... |
+| Knowledge density (KD) | 0-3 | ... |
+| Failure handling (FH) | 0-3 | ... |
+| Progressive disclosure (PD) | 0-3 | ... |
+| Appropriateness of constraint (CT) | 0-3 | ... |
+
+Raw sum: <0-21>
+
+SQS: <n.n>/10 (<band>)
+
+Vector: SQS:1.0/AC:x/WF:x/BE:x/KD:x/FH:x/PD:x/CT:x
+
+Compliance gate: Pass / Fail
 
 ### Findings
 

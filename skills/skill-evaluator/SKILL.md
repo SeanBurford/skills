@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
   author: unix.gurus@gmail.com
-  version: "0.7"
+  version: "0.8"
 ---
 
 # Workflows
@@ -29,7 +29,8 @@ Progress:
 - [ ] Step 2: If validation fails, review the error message and recommend approaches to fixing it in the report as High findings. Continue.
 - [ ] Step 3: Evaluate review categories (see *Review Rubric*): (compliance, activation, workflow design, behavioural effectiveness)
 - [ ] Step 4: Evaluate quality attributes (see *Skill Quality*): (knowledge density, failure handling, progressive disclosure, constraint)
-- [ ] Step 5: Write the review using the *Review report template*. Output the report in your response unless the user asks for a file.
+- [ ] Step 5: Score the skill (see *Scoring*).
+- [ ] Step 6: Write the review using the *Review report template*, including the score and vector. Output the report in your response unless the user asks for a file.
 
 Reviewers must classify findings as one of:
 - Compliance
@@ -56,15 +57,16 @@ Use this to edit a skill and make it pass validation.
 
 Progress:
 - [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
-- [ ] Step 1: Assess the skill against the rubric (see *Review Workflow*, steps 1-4).
+- [ ] Step 1: Assess the skill against the rubric and score it (see *Review Workflow*, steps 1-5). Record the baseline score and vector.
 - [ ] Step 2: Make your edits.
 - [ ] Step 3: Run validation (see *Validator*).
 - [ ] Step 4: If validation fails, review the error message, fix the issues, and run validation again.
-- [ ] Step 5: Only proceed when validation passes.
+- [ ] Step 5: Score the edited skill (see *Scoring*) and report the before/after delta.
+- [ ] Step 6: Only proceed when validation passes.
 
 ## Review report template
 
-Structure the review as shown in `assets/report.md`.
+Structure the review as shown in `assets/report.md`. The report includes the Skill Quality Score and vector (see *Scoring*).
 
 Prioritise recommendations that improve the agent's ability to complete tasks successfully over recommendations that only improve organisational compliance. High = blocks task success or is a safety risk; Medium = degrades consistency or maintainability; Low = polish.
 
@@ -246,3 +248,22 @@ Review whether the skill requires consistency only where consistency matters.
 - Would guidance be more effective than prescription?
 - Does the skill unnecessarily limit valid approaches?
 - Does it preserve agent judgement where variation is acceptable?
+
+# Scoring
+
+## Skill Quality Score
+
+Assign a Skill Quality Score (SQS) when reviewing or editing a skill: a CVSS-style quality score from 0.0 to 10.0 where higher is better. Read `references/scoring.md` for the metric anchors, formula and bands before scoring.
+
+Seven base metrics in two groups, each scored 0-3 (Absent / Weak / Adequate / Strong):
+
+- Reachability: Activation (AC), Workflow (WF)
+- Effectiveness: Behavioural effectiveness (BE), Knowledge density (KD), Failure handling (FH), Progressive disclosure (PD), Appropriateness of constraint (CT)
+
+Compliance is a gate, not a metric: report validation pass/fail alongside the score. A validation failure is a High finding regardless of score.
+
+Cumulative score: `SQS = round(sum(metric values) × 10 / 21, 1)`. Publish the score with its vector string, e.g. `SQS:1.0/AC:2/WF:3/BE:3/KD:3/FH:3/PD:2/CT:3`, so the score is reproducible.
+
+Bands: 0.0 None; 0.1-3.9 Weak; 4.0-6.9 Adequate; 7.0-8.9 Strong; 9.0-10.0 Excellent.
+
+Score from evidence in the findings, not from impression. Do not inflate: a metric the skill does not address scores 0.
