@@ -206,6 +206,7 @@ Evaluate whether the skill improves the quality of agent behaviour, not merely c
 - Look for missing workflows based on the phases supported by existing workflows.
 - Inputs and outputs should be clearly stated.  Directory and file names should not be unnecessarily specific.
 - Patterns for multi-step workflows, validation loops and plan-validate-execute can be found in `references/agentskills/best-practices.mdx`.
+- Does the workflow need a done condition with evidence? Done conditions support testing and improve handoffs. This may be a report of what was done, a measured reconciliation, or a linted artefact. Binding completion to a deterministic witness prevents slippage.
 
 # Skill Quality
 
