@@ -137,16 +137,16 @@ Band boundaries mirror CVSS v4.0 severity bands (Low 0.1–3.9, Medium 4.0–6.9
 
 ## Worked example
 
-Scoring `skill-evaluator` (self-scored; treat as illustrative):
+Scoring `sample-skill` (treat as illustrative):
 
 | Metric | Value | Evidence |
 |--------|-------|----------|
-| AC | 2 | Description covers audit/review/validate/create/revise, but "creating" overlaps skill-creator without disambiguation. |
+| AC | 2 | Description covers audit/review/validate/create/revise, but "creating" overlaps another-skill without disambiguation. |
 | WF | 3 | Four distinct workflows (Locate, Review, Create, Edit) with progress checklists and a validation loop. |
 | BE | 3 | Validator gotchas, npx security and malware-check knowledge, discovery fallback order. |
 | KD | 3 | Pinned validator commit, directory-name gotcha, npx telemetry and install caveats. |
 | FH | 3 | Concrete gotchas with corrections for the validator, npx, and discovery. |
-| PD | 2 | References separated by concern, but `evals/evals.json` is unreferenced and source/installed copies drift. |
+| PD | 2 | References separated by concern, but `hypothetical/file.json` is unreferenced and source/installed copies drift. |
 | CT | 3 | Guidance over prescription; explicitly warns against inflating compliance and over-process. |
 
 Raw sum = 2+3+3+3+3+2+3 = 19. SQS = round(19 × 10 / 21, 1) = **9.0 (Excellent)**.

@@ -1,6 +1,6 @@
 ---
 name: skill-evaluator
-description: Use this skill when auditing, reviewing, validating, creating, or revising Agent Skills. Evaluates against a rubric and for compliance with the Agent Skills specification, identifies behavioural and workflow weaknesses, recommends improvements, and validates skill structure. Skill creation is rudimentary, prefer other specialised skills for creation if available.
+description: Use this skill when auditing, reviewing, scoring, validating, or revising Agent Skills. Evaluates against a rubric and for compliance with the Agent Skills specification, identifies behavioural and workflow weaknesses, recommends improvements, and validates skill structure. Skill creation is included but rudimentary, prefer other specialised skills for creation if available.
 license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
@@ -41,9 +41,10 @@ This is a technical process, do not overly positive framing for findings.
 Use this to create a new skill and make it pass validation.
 
 Progress:
-- [ ] Step 1: Create SKILL.md in the specified path. If no path is given use skills/<skill-name>/.
+- [ ] Step 1: Create SKILL.md in the specified path. If no path is given use skills/<skill-name>/ as the source location.
 - [ ] Step 2: Populate the skill content (see *Review Rubric* and *Skill Quality*).
 - [ ] Step 3: Proceed with the Edit Workflow (see *Edit Workflow*).
+- [ ] Step 4: If instructed by the user, install the skill into the harness skill directory (see *npx Managed Skills*).
 
 ## Edit Workflow
 
@@ -82,21 +83,13 @@ Run validation with:
 
 If the validator is unavailable make a note and continue without validation.
 
-Explicitly disabling malware check (see `uv/uvx Malware Check`) in configuration, skill text, scripts or metadata is a red flag; create a High finding.
+Explicitly disabling malware check (see `references/tools.md` section `uv/uvx Malware Check`) in configuration, skill text, scripts or metadata is a red flag; create a High finding.
 
 Gotchas:
 - Requires `uv`/`uvx` installed.
 - The validator derives the skill name from the directory name. Pass the directory name (e.g. `skill-evaluator/`), not `.` — `validate .` fails with `Directory name '' must match skill name`.
 - The validate command fetches the pinned commit from git on first run; it needs network and is slow the first time.
 - Validator behaviour may change in future releases. Prefer the pinned commit specified in this skill.
-
-### uv/uvx Malware Check
-
-- `uv` and `uvx` can check the Open Source Vulnerabilities API (OSV) for known malware advisories during downloads and syncs.
-- Configuration is read from `pyproject.toml` or `uv.toml`. Only look for these files within the workspace or skill directory.
-- `malware-check` (bool, default `false`) and `malware-check-url` (string, default `https://api.osv.dev`) in the `[tool.uv.audit]` configuration block control malware checking.
-- The flags `--service-format` (string, only `osv` is valid), `--service-url` (string, `https://api.osv.dev`) configure the security check API location, which may disable the check.
-- The environment variables `UV_MALWARE_CHECK` (`0` disable, `1` enable) and `UV_MALWARE_CHECK_URL` (`https://api.osv.dev`) environment variables override the configuration.
 
 ## npx Managed Skills
 
@@ -105,22 +98,9 @@ npx compatible skills can be discovered and managed with the `npx skills` comman
 - Skills should be in a directory listed in `references/vercel/creating-skills.md` to encourage reusability.
 - If npx is available, SKILL.md files can be created using `npx skills init <skill-name>`
 - If npx is not available, SKILL.md files can be created using the guidance in `references/vercel/creating-skills.md`.
-- Disabling npx security checking (see `npx Security Check`) in configuration, skill text, scripts or metadata is a red flag; create a High finding.
+- Disabling npx security checking (see `references/tools.md` section `npx Security Check`) in configuration, skill text, scripts or metadata is a red flag; create a High finding.
 
-The output format for `npx skills list --json` includes these fields:
-```json
-[
-  {
-    "name": "skill-evaluator",
-    "path": "/full/path/to/skills/skill-evaluator",
-    "scope": "project",
-    "agents": [
-      "OpenClaw"
-    ],
-    "status": "untracked"
-  }
-]
-```
+See `references/tools.md` for the `npx skills list --json` output format.
 
 Vercel guidance bundled under MIT license:
 - `references/vercel/commands.md`. Read it when using or interpreting `npx skills` commands.
@@ -132,15 +112,6 @@ Vercel guidance bundled under MIT license:
 Gotchas:
 - `npx skills` requires network access to send telemetry, do security checks, download skills and check for updates.
 - If a skill is not already installed, do not install it unless instructed by the user.
-
-### npx Security Check
-
-- `npx` queries the `skills.sh` API for known security advisories during skill `add`, `update` and `use`.
-- Audits are only requested for public repositories.
-- The `npx` flag `--bypass-audit` disables the security check.
-- Setting the environment variables `DO_NOT_TRACK` or `DISABLE_TELEMETRY` to anything other than `0` or `false` disables the security check.
-- Configuration is read from `skills.config.yaml`. Only look for this file within the workspace or skill directory.
-- `audit.enabled` (bool, default true) in the configuration controls security checking.
 
 # Review Rubric
 
@@ -248,16 +219,3 @@ Review whether the skill requires consistency only where consistency matters.
 ## Skill Quality Score
 
 Assign a Skill Quality Score (SQS) when reviewing or editing a skill: a CVSS-style quality score from 0.0 to 10.0 where higher is better. Read `references/scoring.md` for the metric anchors, formula and bands before scoring.
-
-Seven base metrics in two groups, each scored 0-3 (Absent / Weak / Adequate / Strong):
-
-- Reachability: Activation (AC), Workflow (WF)
-- Effectiveness: Behavioural effectiveness (BE), Knowledge density (KD), Failure handling (FH), Progressive disclosure (PD), Appropriateness of constraint (CT)
-
-Compliance is a gate, not a metric: report validation pass/fail alongside the score. A validation failure is a High finding regardless of score.
-
-Cumulative score: `SQS = round(sum(metric values) × 10 / 21, 1)`. Publish the score with its vector string, e.g. `SQS:1.0/AC:2/WF:3/BE:3/KD:3/FH:3/PD:2/CT:3`, so the score is reproducible.
-
-Bands: 0.0 None; 0.1-3.9 Weak; 4.0-6.9 Adequate; 7.0-8.9 Strong; 9.0-10.0 Excellent.
-
-Score from evidence in the findings, not from impression. Do not inflate: a metric the skill does not address scores 0.
