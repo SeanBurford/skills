@@ -2,40 +2,23 @@
 
 ### Executive Summary
 
-Overall assessment:
-- Effective / Mostly Effective / Mixed / Ineffective
+- Overall: Effective / Mostly Effective / Mixed / Ineffective
+- Validation: Pass / Fail / Not Run
+- Score: <n.n>/10 (<band>)
+- Primary concern: <single highest-impact issue>
+- Highest-impact improvement: <single most valuable change>
 
-Validation:
-- Pass / Fail / Not Run
+### Validation
 
-Score:
-- <n.n>/10 (<band>) — <vector string>
+- Command: <command>
+- Result: <result>
+- Errors: <errors, or "None">
 
-Primary concern:
-- <single highest-impact issue>
+### Assessment
 
-Highest-impact improvement:
-- <single most valuable change>
+Score each metric 0-3 (Absent / Weak / Adequate / Strong). Anchors and bands: `references/scoring.md`. Score from the findings below, not from impression; a metric the skill does not address scores 0. The Evidence column justifies the score; the Findings table gives the actionable issues.
 
-### Validation Results
-
-Command run:
-- ...
-
-Result:
-- ...
-
-Errors:
-- ...
-
-Recommended fixes:
-- ...
-
-### Score
-
-Skill Quality Score. Anchors and bands: `references/scoring.md`.
-
-| Metric | Value | Evidence |
+| Metric | Score | Evidence |
 |--------|-------|----------|
 | Activation (AC) | 0-3 | ... |
 | Workflow (WF) | 0-3 | ... |
@@ -45,120 +28,31 @@ Skill Quality Score. Anchors and bands: `references/scoring.md`.
 | Progressive disclosure (PD) | 0-3 | ... |
 | Appropriateness of constraint (CT) | 0-3 | ... |
 
-Raw sum: <0-21>
-
-SQS: <n.n>/10 (<band>)
-
+Raw sum: <0-21> → SQS = round(sum × 10 / 21, 1) = <n.n>/10 (<band>)
 Vector: SQS:1.0/AC:x/WF:x/BE:x/KD:x/FH:x/PD:x/CT:x
-
-Compliance gate: Pass / Fail
+Compliance gate: Pass / Fail — a validation failure is a High finding regardless of score.
 
 ### Findings
 
-#### Behavioural Effectiveness
+Issues that lower a metric or fail the compliance gate, ordered by severity. Tag each finding with the metric it affects so the score and the finding stay linked; put the specific evidence (file and line) in the Finding column.
 
-Assess whether the skill improves the agent's ability to complete tasks.
-
-| Severity | Finding | Evidence | Impact |
-|----------|---------|----------|--------|
-| High | ... | ... | ... |
-| Medium | ... | ... | ... |
-| Low | ... | ... | ... |
-
-#### Activation Quality
-
-Assess whether the skill is likely to activate correctly.
-
-| Severity | Finding | Evidence | Impact |
-|----------|---------|----------|--------|
-| High | ... | ... | ... |
-| Medium | ... | ... | ... |
-| Low | ... | ... | ... |
-
-#### Workflow Design
-
-Assess workflow structure, phases, validation and outputs.
-
-| Severity | Finding | Evidence | Impact |
-|----------|---------|----------|--------|
-| High | ... | ... | ... |
-| Medium | ... | ... | ... |
-| Low | ... | ... | ... |
-
-#### Compliance
-
-Only findings derived directly from the specification.
-
-| Severity | Finding | Spec Reference |
-|-----------|----------|----------------|
-| High | ... | ... |
-| Medium | ... | ... |
-| Low | ... | ... |
-
-### Quality Assessment
-
-#### Knowledge Density
-
-Assessment:
-- ...
-
-Evidence:
-- ...
-
-#### Failure Handling
-
-Assessment:
-- ...
-
-Evidence:
-- ...
-
-#### Progressive Disclosure
-
-Assessment:
-- ...
-
-Evidence:
-- ...
-
-#### Appropriateness of Constraint
-
-Assessment:
-- ...
-
-Evidence:
-- ...
+| Severity | Metric | Finding | Recommended change | Expected benefit |
+|----------|--------|---------|--------------------|------------------|
+| High | ... | ... | ... | ... |
+| Medium | ... | ... | ... | ... |
+| Low | ... | ... | ... | ... |
 
 ### Resources
 
-References:
-- ...
-
-Scripts:
-- ...
-
-Assets:
-- ...
-
-Missing materials:
-- ...
-
-### Recommendations
-
-Ordered by expected impact on agent performance.
-
-| Priority | Category | Evidence | Recommended Change | Expected Benefit |
-|-----------|------------|---------|--------------------|------------------|
-| High | Behavioural Effectiveness | ... | ... | ... |
-| Medium | Workflow Design | ... | ... | ... |
-| Low | Compliance | ... | ... | ... |
+- References: ...
+- Scripts: ...
+- Assets: ...
+- Missing: ...
 
 ### Strengths
 
 - ...
-- ...
-- ...
 
 ### Verdict
 
-One-paragraph summary explaining whether the skill should remain unchanged, be revised, or be significantly restructured.
+<one paragraph: remain unchanged / revise / restructure, and why>

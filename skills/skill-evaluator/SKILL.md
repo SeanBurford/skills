@@ -1,6 +1,6 @@
 ---
 name: skill-evaluator
-description: Use this skill when auditing, reviewing, validating, creating, or revising Agent Skills. Evaluates against a rubric and for compliance with the Agent Skills specification, identifies behavioural and workflow weaknesses, recommends improvements, and validates skill structure.
+description: Use this skill when auditing, reviewing, validating, creating, or revising Agent Skills. Evaluates against a rubric and for compliance with the Agent Skills specification, identifies behavioural and workflow weaknesses, recommends improvements, and validates skill structure. Skill creation is rudimentary, prefer other specialised skills for creation if available.
 license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
@@ -32,13 +32,7 @@ Progress:
 - [ ] Step 5: Score the skill (see *Scoring*).
 - [ ] Step 6: Write the review using the *Review report template*, including the score and vector. Output the report in your response unless the user asks for a file.
 
-Reviewers must classify findings as one of:
-- Compliance
-- Behavioural effectiveness
-- Workflow design
-- Activation quality
-
-Do not report behavioural findings as compliance findings.
+Tag each finding with the metric it affects (AC, WF, BE, KD, FH, PD, CT) or Compliance. Do not report behavioural findings as compliance findings.
 
 This is a technical process, do not overly positive framing for findings.
 
