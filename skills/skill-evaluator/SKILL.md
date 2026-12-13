@@ -5,10 +5,12 @@ license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
   author: unix.gurus@gmail.com
-  version: "0.8"
+  version: "0.9"
 ---
 
 # Workflows
+
+Deleting a skill is out of scope: this may be an irreversible change. Instruct the user on how to do so if requested.
 
 ## Locating Skills Workflow
 
@@ -23,6 +25,8 @@ Prefer the first scope that matches:
 
 Use this to review a skill and recommend changes without editing it.
 
+Input: a skill directory, located via *Locating Skills Workflow*. Output: a review report following the *Review report template*, including the score and vector.
+
 Progress:
 - [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
 - [ ] Step 1: Run validation (see *Validator*).
@@ -34,14 +38,16 @@ Progress:
 
 Tag each finding with the metric it affects (AC, WF, BE, KD, FH, PD, CT) or Compliance. Do not report behavioural findings as compliance findings.
 
-This is a technical process, do not overly positive framing for findings.
+This is a technical process, frame findings neutrally rather than positively.
 
 ## Create Workflow
 
 Use this to create a new skill and make it pass validation.
 
+Input: skill name and purpose from the user. Output: a validated SKILL.md at the target path.
+
 Progress:
-- [ ] Step 1: Create SKILL.md in the specified path. If no path is given use skills/<skill-name>/ as the source location.
+- [ ] Step 1: Create SKILL.md in the specified path. If no path is given use skills/<skill-name>/ as the source location. Stop and ask for clarification if the skill already exists.
 - [ ] Step 2: Populate the skill content (see *Review Rubric* and *Skill Quality*).
 - [ ] Step 3: Proceed with the Edit Workflow (see *Edit Workflow*).
 - [ ] Step 4: If instructed by the user, install the skill into the harness skill directory (see *npx Managed Skills*).
@@ -50,14 +56,18 @@ Progress:
 
 Use this to edit a skill and make it pass validation.
 
+Input: a skill directory and the requested changes. Output: the edited skill passing validation, with a before/after score delta.
+
 Progress:
 - [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
 - [ ] Step 1: Assess the skill against the rubric and score it (see *Review Workflow*, steps 1-5). Record the baseline score and vector.
-- [ ] Step 2: Make your edits.
-- [ ] Step 3: Run validation (see *Validator*).
-- [ ] Step 4: If validation fails, review the error message, fix the issues, and run validation again.
-- [ ] Step 5: Score the edited skill (see *Scoring*) and report the before/after delta.
+- [ ] Step 2: Unless the user says otherwise, make a backup of files before making irreversible changes. Write backups outside the skill directory (e.g. `backups/<skill-name>/<filename>.<yyyymmddHHMM>.bak` beside it) so they do not accumulate inside the skill directory as unreferenced files.
+- [ ] Step 3: Make your edits.
+- [ ] Step 4: Run validation (see *Validator*).
+- [ ] Step 5: If validation fails, review the error message, fix the issues, and run validation again.
 - [ ] Step 6: Only proceed when validation passes.
+- [ ] Step 7: Score the edited skill (see *Scoring*) and report the before/after delta.
+- [ ] Step 8: If backups were created, tell the user where they are located and offer to clean them up.
 
 ## Review report template
 
@@ -111,6 +121,7 @@ Vercel guidance bundled under MIT license:
 
 Gotchas:
 - `npx skills` requires network access to send telemetry, do security checks, download skills and check for updates.
+- Do not use `npx skills` commands `add`, `update`, `remove`, `install`, `sync` or `config` unless directly instructed by the user, these commands may irreversibly overwrite or remove local skill content.
 - If a skill is not already installed, do not install it unless instructed by the user.
 
 # Review Rubric

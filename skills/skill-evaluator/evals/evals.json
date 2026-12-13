@@ -1,0 +1,47 @@
+{
+  "skill_name": "skill-evaluator",
+  "evals": [
+    {
+      "id": 1,
+      "name": "review-report",
+      "prompt": "Take a look at the skill-creator skill in .agents/skills/skill-creator and tell me what could be improved. Don't edit it, just give me a review.",
+      "expected_output": "A structured review report following assets/report.md: validation result, a metric assessment table (AC, WF, BE, KD, FH, PD, CT), a Findings table with severity and metric tags, prioritised recommendations, and a verdict. The reviewed skill is not modified.",
+      "files": [],
+      "expectations": [
+        "The report follows the report template sections (Executive Summary, Validation, Assessment, Findings, Resources, Strengths, Verdict)",
+        "The validator (uvx skills-ref validate) was run and its result is reported",
+        "Each metric is scored 0-3 with evidence, and the SQS score and vector are reported",
+        "Findings are tagged with the metric they affect (AC, WF, BE, KD, FH, PD, CT) or Compliance, with severity High/Medium/Low",
+        "The reviewed skill was not edited (review only, no changes to skill-creator files)"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "validate-skill",
+      "prompt": "Check whether the skill-creator skill in .agents/skills/skill-creator passes validation, if anything is broken fix it.",
+      "expected_output": "The validator is run correctly (directory name passed, not '.'), pass/fail is reported, and any issues found are fixed or explained, with a before/after score delta.",
+      "files": [],
+      "expectations": [
+        "The validator was run with the directory name (skill-creator/), not '.'",
+        "The report states clearly whether validation passed or failed",
+        "Validator gotchas are handled (directory-name rule, uvx availability, network fetch on first run)",
+        "Any fixes made are minimal and justified, or the report explains why none were needed",
+        "A before/after score delta is reported when edits were made"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "create-skill",
+      "prompt": "Create a new skill called 'changelog-writer' that generates a changelog from git history. Make sure it passes validation.",
+      "expected_output": "A new skill directory containing a SKILL.md with valid frontmatter (name, description) that passes the validator, with trigger conditions in the description and concrete failure-mode guidance.",
+      "files": [],
+      "expectations": [
+        "A SKILL.md with valid name and description frontmatter is created in the requested location",
+        "The validator was run and passes",
+        "The description states when the skill should be used (trigger conditions)",
+        "The skill content contains real guidance (workflow, gotchas), not just a stub",
+        "The skill includes a Gotchas section with concrete failure modes and corrections"
+      ]
+    }
+  ]
+}
