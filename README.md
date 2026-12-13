@@ -14,27 +14,28 @@ In review mode it produces recommendations, for example:
 ```
 > Review the skill-evaluator skill
 ...
+Assessment
 
-Recommendations
+┌─────────────────────────────────┬───────┬──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│ Metric                          │ Score │ Evidence                                                                                                             │
+├─────────────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Activation (AC)                 │ 3     │ Intent-based description, diverse phrasings, creation-overlap disambiguation.                                        │
+├─────────────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Workflow (WF)                   │ 3     │ Four workflows with checklists, inputs/outputs, validation loop, done conditions; backup path is now deterministic   │
+│                                 │       │ and self-cleaning.                                                                                                   │
+├─────────────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Behavioural effectiveness (BE)  │ 3     │ Validator gotchas, pinned-commit rationale, npx caveats, red-flag heuristics, task-success-over-compliance           │
+│                                 │       │ prioritisation.                                                                                                      │
+├─────────────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Knowledge density (KD)          │ 3     │ Dense author-specific knowledge throughout.                                                                          │
+├─────────────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Failure handling (FH)           │ 3     │ Gotchas with corrections, recovery paths, backup-and-cleanup path for irreversible edits.                            │
+├─────────────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Progressive disclosure (PD)     │ 3     │ Concise SKILL.md, references separated with read-when guidance, no unreferenced files.                               │
+├─────────────────────────────────┼───────┼──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┤
+│ Appropriateness of constraint   │ 3     │ Guidance over prescription; explains the why; anti-inflation rules.                                                  │
+│ (CT)                            │       │                                                                                                                      │
+└─────────────────────────────────┴───────┴──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 
-┌──────────┬───────────────────────────────────────────────────────────────────────────┬──────────────────────────────────────────┬──────────────────────────────┐
-│ Priority │ Finding                                                                   │ Recommendation                           │ Expected Benefit             │
-├──────────┼───────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────┼──────────────────────────────┤
-│ Low      │ Skills Improve Behaviour — the detailed rubric for behavioural            │ Move it under Review Rubric (completing  │ Full consistency between     │
-│          │ effectiveness, a step-4 category — still lives under Skill Quality, so    │ the 1:1 mapping), or leave as-is; the    │ workflow steps and rubric    │
-│          │ step 4's pointer doesn't reach it.                                        │ whole file loads anyway, so impact is    │ sections.                    │
-│          │                                                                           │ minimal.                                 │                              │
-├──────────┼───────────────────────────────────────────────────────────────────────────┼──────────────────────────────────────────┼──────────────────────────────┤
-│ Low      │ The Low severity row was added to the template's Behavioural              │ Add Low rows to the remaining tables for │ Template self-consistent     │
-│          │ Effectiveness table only; the Activation Quality, Workflow Design, and    │ uniformity.                              │ with the "Low = polish"      │
-│          │ Recommendations tables still show High/Medium.                            │                                          │ guidance.                    │
-└──────────┴───────────────────────────────────────────────────────────────────────────┴──────────────────────────────────────────┴──────────────────────────────┘
-
-Strengths
-
-• The category/attribute split is now the skill's organizing principle and it holds everywhere: workflow steps, rubric sections, and report template all use the same four-and-four structure.
-• Every recommendation from the last two cycles has been applied; the skill has converged.
-• Validation passes.
-
-The skill is stable. Both remaining items are cosmetic — I'd consider the review cycle complete unless you want them applied.
+Raw sum: 21 → SQS = 10.0/10 (Excellent) Vector: SQS:1.0/AC:3/WF:3/BE:3/KD:3/FH:3/PD:3/CT:3 Compliance gate: Pass
 ```
