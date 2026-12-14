@@ -1,0 +1,47 @@
+{
+  "skill": "<skill-name>",
+  "overall": {
+    "result": "<Effective|Mostly Effective|Mixed|Ineffective>",
+    "validation": "<Pass|Fail|Not Run>",
+    "score": 0.0,
+    "band": "<None|Weak|Adequate|Strong|Excellent>",
+    "vector": "SQS:1.0/AC:<0-3>/WF:<0-3>/BE:<0-3>/KD:<0-3>/FH:<0-3>/PD:<0-3>/CT:<0-3>",
+    "primaryConcern": "<single highest-impact issue>",
+    "highestImpactImprovement": "<single most valuable change>"
+  },
+  "findings": [
+    {
+      "severity": "<High|Medium|Low>",
+      "metric": "<AC|WF|BE|KD|FH|PD|CT|Compliance>",
+      "finding": "<observed issue, with file and line evidence>",
+      "recommendedChange": "<proposed change>",
+      "expectedBenefit": "<why it improves activation, success rate, or maintainability>"
+    }
+  ],
+  "assessment": {
+    "metrics": {
+      "AC": { "score": 0, "evidence": "<justification traced to findings>" },
+      "WF": { "score": 0, "evidence": "<justification traced to findings>" },
+      "BE": { "score": 0, "evidence": "<justification traced to findings>" },
+      "KD": { "score": 0, "evidence": "<justification traced to findings>" },
+      "FH": { "score": 0, "evidence": "<justification traced to findings>" },
+      "PD": { "score": 0, "evidence": "<justification traced to findings>" },
+      "CT": { "score": 0, "evidence": "<justification traced to findings>" }
+    },
+    "rawSum": 0,
+    "complianceGate": "<Pass|Fail>"
+  },
+  "validation": {
+    "command": "<validator command>",
+    "result": "<validator output>",
+    "errors": []
+  },
+  "resources": {
+    "references": [],
+    "scripts": [],
+    "assets": [],
+    "missing": []
+  },
+  "strengths": [],
+  "verdict": "<one paragraph: remain unchanged / revise / restructure, and why>"
+}

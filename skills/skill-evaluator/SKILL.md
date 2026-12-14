@@ -90,6 +90,8 @@ Progress:
 
 Structure the review as shown in `assets/report.md`. The report includes the Skill Quality Score and vector (see *Scoring*).
 
+For machine-readable output (e.g. CI/CD pipelines), use the structure in `assets/report.json` instead: overall result first, then findings, then the structured SQS assessment.
+
 Prioritise recommendations that improve the agent's ability to complete tasks successfully over recommendations that only improve organisational compliance. High = blocks task success or is a safety risk; Medium = degrades consistency or maintainability; Low = polish.
 
 Do not recommend changes that merely increase compliance score, suggest more process where no demonstrated deficiency exists or reduce conciseness simply because a skill is concise. Behavioural effectiveness is more important than mechanical compliance.
