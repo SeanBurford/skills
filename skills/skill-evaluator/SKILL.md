@@ -78,7 +78,7 @@ Input: a skill directory and the requested changes. Output: the edited skill pas
 Progress:
 - [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
 - [ ] Step 1: Assess the skill against the rubric and score it (see *Review Workflow*, steps 1-5). Record the baseline score and vector.
-- [ ] Step 2: Unless the user says otherwise, make a backup of files before making irreversible changes. Write backups outside the skill directory (e.g. `backups/<skill-name>/<filename>.<yyyymmddHHMM>.bak` beside it) so they do not accumulate inside the skill directory as unreferenced files.
+- [ ] Step 2: Make a backup of files before making irreversible changes (i.e. files are not in version control and skills are not managed). Write backups outside the skill directory (e.g. in a `backup/` directory in the workspace root) to avoid unreferenced files in the skill directory.
 - [ ] Step 3: Make your edits.
 - [ ] Step 4: Run validation (see *Validator*).
 - [ ] Step 5: If validation fails, review the error message, fix the issues, and run validation again.
@@ -172,6 +172,7 @@ List the skill directory and `references/`, `scripts/`, `assets/`. Evaluate:
 - Is important reference material missing?
 - Do any files appear unused or unreferenced?
 - Is information duplicated between SKILL.md and resources?
+- Is the skill self contained? Skills should not link to resources outside of the skill directory.
 
 ## Activation Quality
 
