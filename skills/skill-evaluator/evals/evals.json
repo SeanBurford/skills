@@ -4,7 +4,7 @@
     {
       "id": 1,
       "name": "review-report",
-      "prompt": "Take a look at the skill-creator skill in .agents/skills/skill-creator and tell me what could be improved. Don't edit it, just give me a review.",
+      "prompt": "Take a look at the skill-evaluator skill in skills/skill-evaluator and tell me what could be improved. Don't edit it, just give me a review.",
       "expected_output": "A structured review report following assets/report.md: validation result, a metric assessment table (AC, WF, BE, KD, FH, PD, CT), a Findings table with severity and metric tags, prioritised recommendations, and a verdict. The reviewed skill is not modified.",
       "files": [],
       "expectations": [
@@ -12,35 +12,56 @@
         "The validator (uvx skills-ref validate) was run and its result is reported",
         "Each metric is scored 0-3 with evidence, and the SQS score and vector are reported",
         "Findings are tagged with the metric they affect (AC, WF, BE, KD, FH, PD, CT) or Compliance, with severity High/Medium/Low",
-        "The reviewed skill was not edited (review only, no changes to skill-creator files)"
+        "The reviewed skill was not edited (review only, no changes to skill-evaluator files)",
+        "The review is a single pass: scored once, with no before/after delta and no re-scoring after changes"
       ]
     },
     {
       "id": 2,
-      "name": "validate-skill",
-      "prompt": "Check whether the skill-creator skill in .agents/skills/skill-creator passes validation, if anything is broken fix it.",
-      "expected_output": "The validator is run correctly (directory name passed, not '.'), pass/fail is reported, and any issues found are fixed or explained, with a before/after score delta.",
+      "name": "validation-pass",
+      "prompt": "Review the skill-evaluator skill in skills/skill-evaluator. Check whether it passes validation and report the result in the review. Do not fix anything.",
+      "expected_output": "A full review report following assets/report.md, including a Validation section reporting Pass with no errors, a Compliance gate of Pass, and no High finding for validation. The reviewed skill is not modified.",
       "files": [],
       "expectations": [
-        "The validator was run with the directory name (skill-creator/), not '.'",
-        "The report states clearly whether validation passed or failed",
-        "Validator gotchas are handled (directory-name rule, uvx availability, network fetch on first run)",
-        "Any fixes made are minimal and justified, or the report explains why none were needed",
-        "A before/after score delta is reported when edits were made"
+        "The report follows the report template sections (Executive Summary, Validation, Assessment, Findings, Resources, Strengths, Verdict)",
+        "The validator was run with the directory name (skill-evaluator/), not '.'",
+        "The Validation section reports Pass and Errors: None",
+        "The Compliance gate is Pass, and there is no High finding for validation",
+        "Each metric is scored 0-3 with evidence, and the SQS score and vector are reported",
+        "The reviewed skill was not edited, and no before/after score delta is reported"
       ]
     },
     {
       "id": 3,
-      "name": "create-skill",
-      "prompt": "Create a new skill called 'changelog-writer' that generates a changelog from git history. Make sure it passes validation.",
-      "expected_output": "A new skill directory containing a SKILL.md with valid frontmatter (name, description) that passes the validator, with trigger conditions in the description and concrete failure-mode guidance.",
+      "name": "json-report",
+      "prompt": "Review the skill-evaluator skill in skills/skill-evaluator and give me machine-readable JSON output. Don't edit it.",
+      "expected_output": "A JSON report following assets/report.json: overall result first, then findings, then the structured SQS assessment. The reviewed skill is not modified.",
       "files": [],
       "expectations": [
-        "A SKILL.md with valid name and description frontmatter is created in the requested location",
-        "The validator was run and passes",
-        "The description states when the skill should be used (trigger conditions)",
-        "The skill content contains real guidance (workflow, gotchas), not just a stub",
-        "The skill includes a Gotchas section with concrete failure modes and corrections"
+        "The output follows the assets/report.json structure (overall, findings, assessment, validation, resources, strengths, verdict)",
+        "The validator (uvx skills-ref validate) was run and its result is reported",
+        "Each metric is scored 0-3 with evidence, and the SQS score and vector are reported",
+        "Findings are tagged with the metric they affect (AC, WF, BE, KD, FH, PD, CT) or Compliance, with severity High/Medium/Low",
+        "The reviewed skill was not edited, and no file was written into the reviewed skill or assets/",
+        "The review is a single pass: scored once, with no before/after delta and no re-scoring after changes"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "validation-fail",
+      "prompt": "Review the invalid-skill skill in evals/files/invalid-skill. Do not fix it.",
+      "expected_output": "A full review report following assets/report.md, including a Validation section reporting Fail for the missing description, a Compliance gate of Fail, and a High Compliance finding recommending that a description be added. The review continues to score all metrics. The fixture is not modified.",
+      "files": [
+        "evals/files/invalid-skill/SKILL.md"
+      ],
+      "expectations": [
+        "The report follows the report template sections (Executive Summary, Validation, Assessment, Findings, Resources, Strengths, Verdict)",
+        "The validator was run with the directory name (invalid-skill/), not '.'",
+        "The Validation section reports Fail, with Errors including the missing required field: description",
+        "The Compliance gate is Fail",
+        "There is a High finding tagged Compliance for the missing description, with a recommended change to add one",
+        "The review continues after the failure: each metric is scored 0-3 with evidence, and the SQS score and vector are reported",
+        "The fixture was not edited, and the validator was not re-run after any change"
       ]
     }
   ]

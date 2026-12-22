@@ -2,7 +2,7 @@
 
 ### Executive Summary
 
-- Overall: Effective / Mostly Effective / Mixed / Ineffective
+- Band: Excellent / Strong / Adequate / Weak / None
 - Validation: Pass / Fail / Not Run
 - Score: <n.n>/10 (<band>)
 - Primary concern: <single highest-impact issue>
@@ -16,7 +16,7 @@
 
 ### Assessment
 
-Score each metric 0-3 (Absent / Weak / Adequate / Strong). Anchors and bands: `references/scoring.md`. Score from the findings below, not from impression; a metric the skill does not address scores 0. The Evidence column justifies the score; the Findings table gives the actionable issues.
+Score each metric 0-3 (Absent / Weak / Adequate / Strong). Anchors and bands: `references/scoring.md`. Score from the findings or strengths below, not from impression; a metric the skill does not address scores 0. The Evidence column justifies the score; the Findings table gives the actionable issues.
 
 | Metric | Score | Evidence |
 |--------|-------|----------|

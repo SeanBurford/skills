@@ -1,7 +1,6 @@
 {
   "skill": "<skill-name>",
   "overall": {
-    "result": "<Effective|Mostly Effective|Mixed|Ineffective>",
     "validation": "<Pass|Fail|Not Run>",
     "score": 0.0,
     "band": "<None|Weak|Adequate|Strong|Excellent>",
@@ -20,13 +19,13 @@
   ],
   "assessment": {
     "metrics": {
-      "AC": { "score": 0, "evidence": "<justification traced to findings>" },
-      "WF": { "score": 0, "evidence": "<justification traced to findings>" },
-      "BE": { "score": 0, "evidence": "<justification traced to findings>" },
-      "KD": { "score": 0, "evidence": "<justification traced to findings>" },
-      "FH": { "score": 0, "evidence": "<justification traced to findings>" },
-      "PD": { "score": 0, "evidence": "<justification traced to findings>" },
-      "CT": { "score": 0, "evidence": "<justification traced to findings>" }
+      "AC": { "score": 0, "evidence": "<justification traced to findings or strengths>" },
+      "WF": { "score": 0, "evidence": "<justification traced to findings or strengths>" },
+      "BE": { "score": 0, "evidence": "<justification traced to findings or strengths>" },
+      "KD": { "score": 0, "evidence": "<justification traced to findings or strengths>" },
+      "FH": { "score": 0, "evidence": "<justification traced to findings or strengths>" },
+      "PD": { "score": 0, "evidence": "<justification traced to findings or strengths>" },
+      "CT": { "score": 0, "evidence": "<justification traced to findings or strengths>" }
     },
     "rawSum": 0,
     "complianceGate": "<Pass|Fail>"

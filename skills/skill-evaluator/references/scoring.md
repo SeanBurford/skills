@@ -1,6 +1,10 @@
 # Skill Quality Score (SQS)
 
-A CVSS-style scoring system for Agent Skills. Read this file when assigning a score during a Review or Edit.
+A CVSS-style scoring system for Agent Skills. Read this file when assigning a
+score during a Review. Score once, in a single, read-only pass: locate,
+validate, evaluate, score, report. Do not score before and after an edit,
+and do not re-score after changes — a re-review is a new invocation that
+produces a new report, not a delta.
 
 ## Rationale
 
@@ -16,7 +20,7 @@ This version uses base metrics only. CVSS-style modifiers (Threat, Environmental
 
 ## Metric groups
 
-Seven base metrics in two groups. Each metric is scored 0–3 using the anchors below. Score from evidence in the findings, not from impression.
+Seven base metrics in two groups. Each metric is scored 0–3 using the anchors below. Score from evidence in the findings and strengths, not from impression.
 
 ### Reachability
 
@@ -113,7 +117,7 @@ Publish the score and the vector together, so the score is reproducible:
 SQS:1.0/AC:<0-3>/WF:<0-3>/BE:<0-3>/KD:<0-3>/FH:<0-3>/PD:<0-3>/CT:<0-3>
 ```
 
-Example: `SQS:1.0/AC:2/WF:3/BE:3/KD:3/FH:3/PD:2/CT:3`
+Example: `SQS:1.0/AC:2/WF:2/BE:3/KD:3/FH:2/PD:2/CT:3`
 
 ## Bands
 
@@ -129,26 +133,26 @@ Band boundaries mirror CVSS v4.0 severity bands (Low 0.1–3.9, Medium 4.0–6.9
 
 ## Scoring guidance
 
-- Score from the findings you wrote, not from a general impression. Each metric value should trace to at least one piece of evidence.
+- Score from the findings and strengths you wrote, not from a general impression. Each metric value should trace to at least one piece of evidence.
 - Do not inflate. A metric the skill does not address scores 0. A skill with no failure guidance scores FH 0 even if everything else is strong.
 - Score the skill, not the author. A short, dense skill can score 3 on KD; a long skill that restates the specification scores 0.
-- When comparing two skills, compare vectors as well as scores. Two skills can share a score but differ in where the weakness sits.
-- For an Edit, score before and after with the same anchors and report the delta and the vector change. The delta is the evidence that the edit helped.
+- Score once, in a single pass. Do not report a before/after delta, and do not re-score after edits. A re-review is a new invocation with a new report.
+- When comparing two skills, compare vectors as well as scores. Two skills can share a score but differ in where the weakness sits. Each skill is scored independently, in its own single pass.
 
 ## Worked example
 
-Scoring `sample-skill` (treat as illustrative):
+Scoring `sample-skill` (treat as illustrative), in a single read-only pass:
 
 | Metric | Value | Evidence |
 |--------|-------|----------|
-| AC | 2 | Description covers audit/review/validate/create/revise, but "creating" overlaps another-skill without disambiguation. |
-| WF | 3 | Four distinct workflows (Locate, Review, Create, Edit) with progress checklists and a validation loop. |
+| AC | 2 | Description covers review/audit/validate, but misses "evaluate" and "assess" phrasings. |
+| WF | 2 | Two distinct workflows (Locate, Review) with stated inputs and outputs, but the done condition is vague. No edit loop. |
 | BE | 3 | Validator gotchas, npx security and malware-check knowledge, discovery fallback order. |
 | KD | 3 | Pinned validator commit, directory-name gotcha, npx telemetry and install caveats. |
-| FH | 3 | Concrete gotchas with corrections for the validator, npx, and discovery. |
-| PD | 2 | References separated by concern, but `hypothetical/file.json` is unreferenced and source/installed copies drift. |
+| FH | 2 | Concrete gotchas with corrections for the validator and npx, but no recovery path for a failed first-run network fetch. |
+| PD | 2 | References separated by concern, but `evals/evals.json` is unreferenced. |
 | CT | 3 | Guidance over prescription; explicitly warns against inflating compliance and over-process. |
 
-Raw sum = 2+3+3+3+3+2+3 = 19. SQS = round(19 × 10 / 21, 1) = **9.0 (Excellent)**.
+Raw sum = 2+2+3+3+2+2+3 = 17. SQS = round(17 × 10 / 21, 1) = **8.1 (Strong)**.
 
-Vector: `SQS:1.0/AC:2/WF:3/BE:3/KD:3/FH:3/PD:2/CT:3`
+Vector: `SQS:1.0/AC:2/WF:2/BE:3/KD:3/FH:2/PD:2/CT:3`
