@@ -241,11 +241,26 @@ Review whether detailed material is provided only when needed.
 ## Appropriateness of Constraint
 
 Review whether the skill requires consistency only where consistency matters.
+Judge the degree of freedom step by step, not the skill as a whole: match
+specificity to fragility and variability.
+
+- **High freedom**: text-based instructions where multiple approaches are
+  valid and the task tolerates variation. Guidance and the reason why are
+  more effective than rigid directives.
+- **Medium freedom**: pseudocode or scripts with parameters, where a
+  preferred pattern exists but some variation is acceptable.
+- **Low freedom**: specific scripts with few or no parameters, for fragile,
+  error-prone or security-relevant operations where consistency is critical
+  (e.g. pinned tool versions, backup before irreversible edits).
 
 - Are mandatory steps genuinely required?
 - Would guidance be more effective than prescription?
 - Does the skill unnecessarily limit valid approaches?
 - Does it preserve agent judgement where variation is acceptable?
+- Is freedom matched to fragility: high freedom on fragile operations, or
+  low freedom where several approaches are equally valid?
+- Does the skill explain the why behind a constraint, so the agent can
+  judge when the constraint does not apply?
 
 # Scoring
 
