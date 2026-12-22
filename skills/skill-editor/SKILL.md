@@ -67,9 +67,9 @@ npx compatible skills can be discovered and managed with the `npx skills` comman
 - If a skill is not already installed, do not install it unless instructed by the user.
 
 Gotchas:
-- `npx skills init` scaffolds a template; it does not write the skill's content. Populate it from *Revising Content* afterwards.
+- `npx skills init` scaffolds a template; it does not write the skill's content. Populate it from *Skill Content* afterwards.
 - The directory name must match the frontmatter `name` exactly, or the validator fails. Rename the directory, not just the frontmatter.
-- Frontmatter limits (see `references/agentskills/specification.mdx`): `name` 1–64 chars, lowercase/hyphens only, no leading/trailing hyphen; `description` 1–1024 chars; `compatibility` max 500 chars. A description over 1024 chars fails validation even if it reads well.
+- Frontmatter limits and description rules: see *Skill Frontmatter*.
 - Never disable npx security checking or the uv/uvx malware check (see `references/tools.md`) to make a run pass; fix the underlying advisory instead.
 
 ## Create Workflow
@@ -83,10 +83,11 @@ Progress:
 - [ ] Step 1: Interview the user and review supporting material (see *Review Supporting Material*).
 - [ ] Step 2: Create SKILL.md in the specified path. Use the template from *Creating skills* in `references/vercel/creating-skills.md`.
 - [ ] Step 3: Iterate on skill content:
-  - [ ] Step a: Populate the skill content (see *Revising Content*).
-  - [ ] Step b: Test the skill (see *Edit Workflow* step 3c).
-  - [ ] Step c: Validate the skill (see *Validator*); fix errors and re-run until it passes.
-- [ ] Step 4: If instructed by the user, install the skill into the harness skill directory.
+  - [ ] Step a: Populate the skill frontmatter (see *Skill Frontmatter*).
+  - [ ] Step b: Populate the skill content (see *Skill Content*).
+  - [ ] Step c: Test the skill (see *Edit Workflow* step 3d).
+  - [ ] Step d: Validate the skill (see *Validator*); fix errors and re-run until it passes.
+- [ ] Step 4: If instructed by the user, install the skill into the harness skill directory using a soft link (e.g. `skills/<name>` -> `.agents/skills/<name>`).
 
 Done when the skill validates (see *Validator*) and Step 3 reports no major gaps.
 
@@ -101,14 +102,15 @@ Refer to `references/agentskills/specification.mdx` for skill directory structur
 Progress:
 - [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
 - [ ] Step 1: Baseline the skill (see *Scoring Skills*).
-- [ ] Step 2: Back up the skill outside the skill directory (see *Revising Content*), before any irreversible change (e.g. before editing skills that are not version controlled or npx managed).
+- [ ] Step 2: Back up the skill outside the skill directory (see *Skill Content*), before any irreversible change (e.g. before editing skills that are not version controlled or npx managed).
 - [ ] Step 3: Iterate on skill content:
   - [ ] Step a: Review supporting material and interview the user (see *Review Supporting Material*).
-  - [ ] Step b: Populate the skill content (see *Revising Content*).
-  - [ ] Step c: Test the skill (see `references/agentskills/evaluating-skills.md`): run at least one realistic prompt with the skill and one without; the skill passes only if it changes the outcome for the better. Record the prompt and result; a test that only checks the file exists is not a test.
-  - [ ] Step d: Validate the skill (see *Validator*); fix errors and re-run until it passes.
-  - [ ] Step e: Score the skill against the baseline and report the before/after delta (see *Scoring Skills*).
-  - [ ] Step f: Proceed to step 4 when there are no major gaps to address.
+  - [ ] Step b: Revise the skill frontmatter (see *Skill Frontmatter*).
+  - [ ] Step c: Revise the skill content (see *Skill Content*).
+  - [ ] Step d: Test the skill (see `references/agentskills/evaluating-skills.md`): run at least one realistic prompt with the skill and one without; the skill passes only if it changes the outcome for the better. Record the prompt and result; a test that only checks the file exists is not a test.
+  - [ ] Step e: Validate the skill (see *Validator*); fix errors and re-run until it passes.
+  - [ ] Step f: Score the skill against the baseline and report the before/after delta (see *Scoring Skills*).
+  - [ ] Step g: Proceed to step 4 when there are no major gaps to address.
 - [ ] Step 4: Recommend next actions to improve the skill quality.
 - [ ] Step 5: If backups were created, tell the user where they are located and offer to clean them up.
 
@@ -141,9 +143,65 @@ Refer to `references/agentskills/best-practices.mdx` for guidance on:
 
 Making changes without measurement makes progress less certain.
 
-If a skill evaluation skill is available, use that to review and score the skill.  Otherwise, suggest to the user that `seanburford/skills` skill `skill-evaluator` would make improvements measurable.
+If a skill evaluation skill is available, use that to review and score the skill. Otherwise, suggest to the user that the `skill-evaluator` would make improvements measurable.
 
-## Revising Content
+## Skill Frontmatter
+
+The frontmatter is the only text the runtime sees when deciding whether to load the skill. Revise the frontmatter before the body since the body only loads if the frontmatter triggers. Field constraints are in `references/agentskills/specification.mdx`; activation quality is scored by `skill-evaluator` (AC).
+
+Progress:
+- [ ] Step 1: Revise `name`.
+- [ ] Step 2: Revise `description`.
+- [ ] Step 3: Maintain `compatibility`, `license`, `metadata` and any other fields.
+- [ ] Step 4: Validate (see *Validator*) and test the description (see *Testing the description*).
+
+Done when the validator passes and the description triggers on should-trigger prompts and not on near-miss prompts.
+
+### `name`
+
+- Must match the parent directory name exactly. Rename the directory, not just the frontmatter.
+- 1–64 characters, lowercase letters, numbers and hyphens only; no leading, trailing or consecutive hyphens.
+- Prefer a gerund or action name (`reading-markdown`, `maintaining-tables`); avoid vague names (`helper`, `utils`, `tools`).
+- Check for duplicates before creating: exact name, kebab-case variants, and skills with equivalent function. When updating an existing skill, preserve the original `name` and directory name.
+
+### `description`
+
+The description is the router. Write it in the third person, leading with an action verb, stating what the skill does and when to use it:
+
+```yaml
+description: <what it does>. USE FOR: <symptoms, error codes, artifact names, quoted user requests>. DO NOT USE FOR: <nearby-but-wrong intents, with the skill that owns them>.
+```
+
+- Use the user's own words: symptoms, error codes, artifact names and requests phrased as a user would type them.
+- Partition against sibling skills on the real discriminator, not the topic, and add the matching exclusion to **both** siblings. Claim ambiguous words that would otherwise route to a sibling.
+- Re-check every `DO NOT USE FOR` clause against the skill's own use cases.
+- Be a little pushy: models undertrigger skills, so name the contexts where the skill should win even when the user does not name it.
+- Quote the value if it contains `#`, or YAML treats it as a comment.
+
+### Other fields
+
+- `compatibility` (max 500 characters): include only if the skill has specific environment requirements — required tools, network access, intended product. Omit it otherwise; do not restate the obvious.
+- `license`: the user chooses the license. Only modify this field when the user explicitly requests it.
+- `metadata`: string values only. Bump `version` when the frontmatter or body changes. Use `metadata.internal: "true"` only for work-in-progress skills hidden from normal discovery.
+- `allowed-tools` is experimental; use it only when the target harness supports it.
+- Use only the allowed fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`). Harness-specific fields such as `model`, `user-invocable` or `argument-hint` fail validation under the Agent Skills specification; add them only if the target harness requires them and the validator passes.
+
+### Testing the description
+
+A description change is not done until it is tested against prompts, not just read:
+
+- Write should-trigger prompts (diverse phrasings, including ones that do not name the skill) and should-not-trigger near-misses that share keywords but need a sibling skill. Obviously irrelevant negatives test nothing.
+- Simple one-step queries ("read this PDF") may not trigger any skill regardless of description quality; use substantive, multi-step prompts.
+- For a full optimisation loop, use 20 queries (8–10 of each kind), split 60% train / 40% held-out test, run each query 3 times, and select the description by test score, not train score, to avoid overfitting.
+
+Gotchas:
+- `name` changed but directory not renamed (or vice versa) — validation fails.
+- Description over 1024 characters fails validation even if it reads well.
+- Unquoted `#` in a description truncates it at the YAML comment.
+- An exclusion clause that blocks the skill's own use cases.
+- Adding a harness field to satisfy one runtime and breaking validation everywhere else.
+
+## Skill Content
 
 Use feedback from the skill review and scoring to guide changes to the skill.
 
@@ -156,12 +214,19 @@ Write the skill so a capable model behaves differently with it than without it:
 - **Description first.** Write it from user intent, not implementation: lead with the verbs users actually use ("create, edit, fix"), state the outcome, and name the sibling skill to use instead when the task is a near-miss (e.g. read-only review → `skill-evaluator`). A description that only restates the name never activates.
 - **One workflow per phase.** Separate create, review and edit into distinct workflows; a workflow that mixes phases activates unreliably. Every workflow states inputs, outputs and a done condition with evidence (a validation pass, a recorded test result, a before/after score).
 - **Gotchas over advice.** Prefer concrete corrections ("`validate .` fails; pass the directory name") to general advice ("validate carefully"). Keep gotchas in `SKILL.md`, where the agent reads them before hitting the situation.
-- **Pin every tool.** Unpinned `npx`/`uvx` invocations resolve to the latest release and change behaviour between runs; pin versions and record the trust boundary.
 - **Progressive disclosure.** Keep `SKILL.md` to what the agent needs before acting; move depth to `references/` and point to it with read-when guidance. An unreferenced reference file is dead weight.
-- **Preserve judgement.** Constrain only where consistency matters (pinned versions, backup before irreversible edits); elsewhere give guidance and the reason, not a prescription.
 
 Testing this skill: see `evals/evals.json`.
 
 See `references/agentskills/using-scripts.md` for guidance on including one-off commands, making scripts self-contained and creating script for skills.
 
 Make a backup of files before making irreversible changes (i.e. files are not in version control and skills are not managed). Write backups outside the skill directory (e.g. in a `backup/` directory in the workspace root) to avoid unreferenced files in the skill directory.
+
+### Preserve Judgement
+
+Constrain only where consistency matters; elsewhere give guidance and the reason, not a prescription.
+
+- **High freedom**: Text-based or pseudocode instructions where there are multiple valid approaches.
+- **High consistency**: Fragile, error prone or security relevant operations (pinned versions, backup before irreversible edits).
+
+**Pin every tool.** Unpinned `npx`/`uvx` invocations resolve to the latest release and change behaviour between runs; pin versions and record the trust boundary.

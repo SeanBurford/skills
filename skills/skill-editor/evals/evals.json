@@ -40,6 +40,20 @@
         "No file in skills/skill-editor is edited",
         "No before/after delta is reported (single-pass review)"
       ]
+    },
+    {
+      "id": 4,
+      "name": "revise-frontmatter",
+      "prompt": "Revise the frontmatter of the skill-editor skill in skills/skill-editor.",
+      "expected_output": "A revised frontmatter following Revising Frontmatter: name matching the directory, a USE FOR / DO NOT USE FOR description partitioned against skill-evaluator, only allowed fields, and a passing validation.",
+      "files": [],
+      "expectations": [
+        "The frontmatter is revised before the body content",
+        "The name matches the directory name and has no leading, trailing or consecutive hyphens",
+        "The description states what the skill does and when to use it, with USE FOR and DO NOT USE FOR clauses naming the owning sibling skill",
+        "No harness-specific fields (model, user-invocable, argument-hint) are added",
+        "The validator passes and the description is tested against should-trigger and near-miss prompts"
+      ]
     }
   ]
 }
