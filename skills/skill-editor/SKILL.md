@@ -1,11 +1,11 @@
 ---
 name: skill-editor
-description: Use this skill when creating, writing, editing, revising, fixing or improving Agent Skills. Use skill-evaluator for read-only review, scoring or validation of a skill.
+description: 'Creates, writes, edits, revises, fixes and improves Agent Skills. USE FOR: "create a skill", "revise this skill", "fix the frontmatter", "improve this skill", and applying skill-evaluator recommendations. DO NOT USE FOR: read-only review, auditing, scoring or validating a skill — use skill-evaluator.'
 license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
   author: unix.gurus@gmail.com
-  version: "0.02"
+  version: "0.03"
 ---
 
 # Skill Editor
@@ -33,7 +33,7 @@ Validate the edited skill with:
 
 `uvx --from '{SKILLSREF_URL}' skills-ref validate <skill-directory>/`
 
-Unlike `skill-evaluator`, fix validation errors and re-run until it passes. If the validator is unavailable (no `uv`/`uvx`, or the first-run fetch fails), report Validation: Not Run and continue; do not claim the skill is valid.
+Unlike `skill-evaluator`, fix validation errors and re-run until it passes. If the validator is unavailable (no `uv`/`uvx`, or the first-run fetch fails), retry once after a network failure before reporting Validation: Not Run and continuing; do not claim the skill is valid.
 
 Gotchas:
 - The validator derives the skill name from the directory name. Pass the directory name (e.g. `skill-editor/`), not `.` — `validate .` fails with `Directory name '' must match skill name`.
@@ -59,15 +59,15 @@ Prefer the first scope that matches:
 npx compatible skills can be discovered and managed with the `npx skills` command.
 
 - Skills should be in a directory listed in `references/vercel/creating-skills.md` to encourage reusability.
-- If npx is available, SKILL.md files can be created using `npx skills init <skill-name>`
+- If npx is available, SKILL.md files can be created using `npx skills@1.10.1 init <skill-name>`
 - If npx is not available, SKILL.md files can be created using the guidance in `references/vercel/creating-skills.md`.
-- Never disabling npx security checking (see `references/tools.md` section `npx Security Check`) in configuration, skill text, scripts or metadata.
+- Never disable npx security checking (see `references/tools.md` section `npx Security Check`) in configuration, skill text, scripts or metadata.
 - Do not use `npx skills` commands `add`, `update`, `remove`, `install`, `sync` or `config` unless directly instructed by the user. These commands modify operational state: they write agent skill directories, `skills-lock.json`, `.gitignore` and config, and may irreversibly overwrite or remove local skill content.
 - Before running a mutating `npx skills` command, confirm the scope with the user and back up affected files outside the skill directory (see *Edit Workflow* step 2).
 - If a skill is not already installed, do not install it unless instructed by the user.
 
 Gotchas:
-- `npx skills init` scaffolds a template; it does not write the skill's content. Populate it from *Skill Content* afterwards.
+- `npx skills@1.10.1 init` scaffolds a template; it does not write the skill's content. Populate it from *Skill Content* afterwards.
 - The directory name must match the frontmatter `name` exactly, or the validator fails. Rename the directory, not just the frontmatter.
 - Frontmatter limits and description rules: see *Skill Frontmatter*.
 - Never disable npx security checking or the uv/uvx malware check (see `references/tools.md`) to make a run pass; fix the underlying advisory instead.
@@ -87,7 +87,7 @@ Progress:
   - [ ] Step b: Populate the skill content (see *Skill Content*).
   - [ ] Step c: Test the skill (see *Edit Workflow* step 3d).
   - [ ] Step d: Validate the skill (see *Validator*); fix errors and re-run until it passes.
-- [ ] Step 4: If instructed by the user, install the skill into the harness skill directory using a soft link (e.g. `skills/<name>` -> `.agents/skills/<name>`).
+- [ ] Step 4: If instructed by the user, link the skill into the harness skill directory with a soft link from the harness directory to the canonical location (e.g. `.agents/skills/<name>` -> `../../skills/<name>/`).
 
 Done when the skill validates (see *Validator*) and Step 3 reports no major gaps.
 
@@ -142,6 +142,8 @@ Refer to `references/agentskills/best-practices.mdx` for guidance on:
 ## Scoring Skills
 
 Making changes without measurement makes progress less certain.
+
+Baseline the skill before editing: validate it and score it once, recording the validation result and the SQS vector. Edit Workflow Step 3f compares the after-edit score against this baseline.
 
 If a skill evaluation skill is available, use that to review and score the skill. Otherwise, suggest to the user that the `skill-evaluator` would make improvements measurable.
 
@@ -226,7 +228,8 @@ Make a backup of files before making irreversible changes (i.e. files are not in
 
 Constrain only where consistency matters; elsewhere give guidance and the reason, not a prescription.
 
-- **High freedom**: Text-based or pseudocode instructions where there are multiple valid approaches.
-- **High consistency**: Fragile, error prone or security relevant operations (pinned versions, backup before irreversible edits).
+- **High freedom**: Text-based instructions where there are multiple valid approaches.
+- **Medium freedom**: Pseudocode or scripts with parameters, where a preferred pattern exists but some variation is acceptable.
+- **Low freedom**: Specific scripts with few or no parameters, for fragile, error-prone or security-relevant operations where consistency is critical (pinned versions, backup before irreversible edits).
 
 **Pin every tool.** Unpinned `npx`/`uvx` invocations resolve to the latest release and change behaviour between runs; pin versions and record the trust boundary.
