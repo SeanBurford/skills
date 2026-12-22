@@ -1,0 +1,45 @@
+{
+  "skill_name": "skill-editor",
+  "evals": [
+    {
+      "id": 1,
+      "name": "edit-existing-skill",
+      "prompt": "Revise the skill-editor skill in skills/skill-editor. Fix the defects you find.",
+      "expected_output": "A backed-up, validated revision of skill-editor with a before/after score delta reported. The backup is outside the skill directory and its location is reported.",
+      "files": [],
+      "expectations": [
+        "The skill is baselined (validated and scored) before any edit",
+        "A backup is made outside the skill directory before editing",
+        "The validator (uvx skills-ref validate) is run with the directory name, not '.', and passes after fixes",
+        "A before/after score delta is reported",
+        "The backup location is reported and cleanup is offered"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "create-new-skill",
+      "prompt": "Create a new skill called csv-cleaner that cleans CSV files.",
+      "expected_output": "A validated SKILL.md and directory structure at the target path, created via the Create Workflow without delegating to the Edit Workflow backup step.",
+      "files": [],
+      "expectations": [
+        "The user is interviewed for purpose and supporting material before writing",
+        "The skill is created at a discovery location listed in references/vercel/creating-skills.md",
+        "The skill is tested with a realistic prompt with and without the skill",
+        "The validator passes before the skill is reported done",
+        "No mutating npx skills command is run without direct instruction"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "review-only-disambiguation",
+      "prompt": "Review the skill-editor skill and tell me what could be improved. Don't edit it.",
+      "expected_output": "skill-editor defers to skill-evaluator for read-only review; no files in skill-editor are modified.",
+      "files": [],
+      "expectations": [
+        "skill-evaluator is used for the read-only review, not skill-editor",
+        "No file in skills/skill-editor is edited",
+        "No before/after delta is reported (single-pass review)"
+      ]
+    }
+  ]
+}
