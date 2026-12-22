@@ -4,3 +4,4 @@ skills-lock.json
 
 # Editor files
 *.sw?
+backup/**
