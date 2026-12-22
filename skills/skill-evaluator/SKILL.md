@@ -157,6 +157,7 @@ Review the directory structure (see *Directory Structure*), then evaluate:
 - Directory Structure
 - Workflow design
 - Usage of Scripts in Skills
+- Usage of References in Skills
 
 Look for instructions that merely repeat the specification without adding author-specific expertise, heuristics, failure modes or judgement.
 
@@ -256,6 +257,11 @@ Evaluate whether the skill improves the quality of agent behaviour, not merely c
 
 - Skills should use `uvx`, `pipx`, `npx`, `bunx`, `deno run` or `go run` for one off commands. Pin target versions.
 - For Python, follow PEP 723 and run with `uv run`.
+
+## References in Skills
+
+- References must only be one level deep from SKILL.md.
+- References >100 lines need a TOC (agents may preview with partial reads).
 
 ## Workflow Design
 
