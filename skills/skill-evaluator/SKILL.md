@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
   author: unix.gurus@gmail.com
-  version: "0.15"
+  version: "0.16"
 ---
 
 # Skill Evaluator
@@ -62,7 +62,7 @@ Progress:
 - [ ] Step 0: Locate the skill (see *Locating Skills Workflow*).
 - [ ] Step 1: Run validation (see *Validator*).
 - [ ] Step 2: If validation fails, review the error message and recommend approaches to fixing it in the report as High findings. Continue. Do not fix it.
-- [ ] Step 3: Evaluate review categories (see *Review Rubric*): directory structure, scripts, compliance, activation, workflow design, behavioural effectiveness.
+- [ ] Step 3: Evaluate review categories (see *Review Rubric*): frontmatter, directory structure, scripts, compliance, activation, workflow design, behavioural effectiveness.
 - [ ] Step 4: Evaluate quality attributes (see *Skill Quality*): knowledge density, failure handling, progressive disclosure, constraint.
 - [ ] Step 5: Score the skill once (see *Scoring*).
 - [ ] Step 6: Write the review using the *Review report template*, including the score and vector. Use Markdown by default; use JSON only if the user explicitly requests machine-readable output. Output the report in your response unless the user asks for a file; if a file is requested, write it only to a user-specified path, never into the reviewed skill or `assets/`.
@@ -118,7 +118,7 @@ Explicitly disabling malware check (see `references/tools.md` section `uv/uvx Ma
 Gotchas:
 - Requires `uv`/`uvx` installed.
 - The validator derives the skill name from the directory name. Pass the directory name (e.g. `skill-evaluator/`), not `.` — `validate .` fails with `Directory name '' must match skill name`.
-- The validate command fetches the pinned commit from git on first run; it needs network and is slow the first time. If the fetch fails then the validator is unavailable.
+- The validate command fetches the pinned commit from git on first run; it needs network and is slow the first time. Retry once after a network failure before reporting Validation: Not Run; a second failure means the validator is unavailable.
 - Trust boundary: the pinned commit is immutable; the validator only reads the skill directory and writes nothing.
 
 ## npx Managed Skills
@@ -151,6 +151,7 @@ Gotchas:
 Review the directory structure (see *Directory Structure*), then evaluate:
 
 - Compliance
+- Frontmatter
 - Activation quality
 - Behavioural effectiveness
 - Directory Structure
@@ -170,9 +171,68 @@ List the skill directory and `references/`, `scripts/`, `assets/`. Evaluate:
 - Is information duplicated between SKILL.md and resources?
 - Is the skill self contained? Skills should not link to resources outside of the skill directory.
 
+## Frontmatter
+
+The frontmatter is the only text the runtime sees when deciding whether to
+load the skill, so judge it as a router, not as documentation. Mechanical
+limits (length, character set, unknown fields, directory-name match) are
+Compliance findings; partitioning, phrasing and pushiness are AC findings.
+Field constraints are in `references/agentskills/specification.mdx`.
+
+### `name`
+
+- Matches the parent directory name exactly; a mismatch is a Compliance
+  finding, not a style preference.
+- 1–64 characters, lowercase letters, numbers and hyphens only; no leading,
+  trailing or consecutive hyphens.
+- Prefer a gerund or action name (`reading-markdown`); flag vague names
+  (`helper`, `utils`, `tools`) and duplicates, including kebab-case variants
+  and skills with equivalent function.
+
+### `description`
+
+- States what the skill does and when to use it, in the third person,
+  leading with an action verb, using the user's own words: symptoms, error
+  codes, artifact names and requests phrased as a user would type them.
+- Partitions against sibling skills on the real discriminator, not the
+  topic, ideally as `USE FOR: ... DO NOT USE FOR: ...` with the owning
+  skill named for each exclusion. Flag a partition present on only one
+  sibling, ambiguous words left to route to a sibling, and any
+  `DO NOT USE FOR` clause that blocks the skill's own use cases.
+- Is a little pushy: models undertrigger skills, so flag a description
+  that only triggers when the user names the skill or its exact topic.
+- Is plain text: flag XML-like tags or markup in the description, which
+  waste characters and do not help routing.
+- Is at most 1024 characters, and quoted if it contains `#`, which YAML
+  would otherwise treat as a comment.
+- Look for evidence the description was tested against should-trigger
+  prompts and near-miss prompts that share keywords but need a sibling
+  skill; an untested description is an AC weakness, not proof of failure.
+
+### Other fields
+
+- Only the allowed fields are present: `name`, `description`, `license`,
+  `compatibility`, `metadata`, `allowed-tools`. Harness-specific fields
+  such as `model`, `user-invocable` or `argument-hint` are Compliance
+  findings unless the target harness requires them and the validator
+  passes.
+- `compatibility` (max 500 characters) appears only when the skill has
+  specific environment requirements — required tools, network access,
+  intended product. Flag it when it restates the obvious or is present
+  without a requirement.
+- `license` is present and consistent with any bundled license file;
+  do not flag its absence, it is optional.
+- `metadata` values are strings only, and `version` is bumped when the
+  frontmatter or body changes. Flag `metadata.internal: "true"` on a
+  skill meant for normal discovery.
+- `allowed-tools` is experimental; flag it unless the target harness
+  supports it.
+
 ## Activation Quality
 
-Review whether the agent is likely to invoke the skill when needed.
+Review whether the agent is likely to invoke the skill when needed. See
+*Frontmatter* for the `name` and `description` checks; judge here whether
+the frontmatter as a whole triggers precisely in practice.
 
 - Are the name and description aligned?
 - Do they describe user intent instead of implementation?
