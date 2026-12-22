@@ -2,6 +2,20 @@
 
 Run commands with `npx skills <command>`. For all available options, run `npx skills --help`.
 
+## Contents
+
+- [`skills add`](#skills-add)
+- [`skills use`](#skills-use)
+- [`skills list`](#skills-list)
+- [`skills find`](#skills-find)
+- [`skills check`](#skills-check)
+- [`skills update`](#skills-update)
+- [`skills init`](#skills-init)
+- [`skills remove`](#skills-remove)
+- [`skills sync`](#skills-sync)
+- [`skills install`](#skills-install)
+- [`skills config`](#skills-config)
+
 ## `skills add`
 
 Install skills from a repository, URL, or local directory:
