@@ -2,6 +2,14 @@
 
 Create a template with `npx skills init my-skill`, then edit its `SKILL.md`.
 
+## Contents
+
+- [Required Fields](#required-fields)
+- [Optional Fields](#optional-fields)
+- [Skill Discovery](#skill-discovery)
+- [Plugin Manifest Discovery](#plugin-manifest-discovery)
+- [Custom Discovery Paths](#custom-discovery-paths)
+
 Skills are directories containing a `SKILL.md` file with YAML frontmatter:
 
 ```markdown
