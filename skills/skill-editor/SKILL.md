@@ -5,7 +5,7 @@ license: Apache-2.0
 compatibility: Requires `uv`/`uvx` installed and network access for the first validation run. `npx` optional; used for skill discovery.
 metadata:
   author: unix.gurus@gmail.com
-  version: "0.03"
+  version: "0.04"
 ---
 
 # Skill Editor
@@ -85,7 +85,7 @@ Progress:
 - [ ] Step 3: Iterate on skill content:
   - [ ] Step a: Populate the skill frontmatter (see *Skill Frontmatter*).
   - [ ] Step b: Populate the skill content (see *Skill Content*).
-  - [ ] Step c: Test the skill (see *Edit Workflow* step 3d).
+  - [ ] Step c: Test the skill (see *Testing Skills*).
   - [ ] Step d: Validate the skill (see *Validator*); fix errors and re-run until it passes.
 - [ ] Step 4: If instructed by the user, link the skill into the harness skill directory with a soft link from the harness directory to the canonical location (e.g. `.agents/skills/<name>` -> `../../skills/<name>/`).
 
@@ -107,7 +107,7 @@ Progress:
   - [ ] Step a: Review supporting material and interview the user (see *Review Supporting Material*).
   - [ ] Step b: Revise the skill frontmatter (see *Skill Frontmatter*).
   - [ ] Step c: Revise the skill content (see *Skill Content*).
-  - [ ] Step d: Test the skill (see `references/agentskills/evaluating-skills.md`): run at least one realistic prompt with the skill and one without; the skill passes only if it changes the outcome for the better. Record the prompt and result; a test that only checks the file exists is not a test.
+  - [ ] Step d: Test the skill (see *Testing Skills*): run at least one realistic prompt with the skill and one without, in parallel; the skill passes only if it changes the outcome for the better. Record the prompt and result; a test that only checks the file exists is not a test.
   - [ ] Step e: Validate the skill (see *Validator*); fix errors and re-run until it passes.
   - [ ] Step f: Score the skill against the baseline and report the before/after delta (see *Scoring Skills*).
   - [ ] Step g: Proceed to step 4 when there are no major gaps to address.
@@ -146,6 +146,15 @@ Making changes without measurement makes progress less certain.
 Baseline the skill before editing: validate it and score it once, recording the validation result and the SQS vector. Edit Workflow Step 3f compares the after-edit score against this baseline.
 
 If a skill evaluation skill is available, use that to review and score the skill. Otherwise, suggest to the user that the `skill-evaluator` would make improvements measurable.
+
+## Testing Skills
+
+A test compares the skill against the same model with no skill loaded. See `references/agentskills/evaluating-skills.md` for test-case design and grading.
+
+- **Run the baseline in parallel.** Spawn the with-skill and no-skill runs in the same turn, on the same prompt and model. Sequential runs confound the comparison with model drift and intervening edits.
+- **Snapshot before editing.** Copy the skill outside the skill directory before revising it, and baseline against the snapshot, not the edited skill — baselining against the edited version measures the new skill against itself.
+- **Use discriminating assertions.** An assertion must pass only on genuine success; a weak assertion that passes anyway creates false confidence. The burden of proof is on the expectation, and there is no partial credit. Draft assertions while the runs execute, then grade against them.
+- **Run an analyst pass.** After aggregating results, classify before suggesting fixes: passing in both arms means the assertion is non-discriminating; failing with the skill and passing without means the skill may be hurting; high variance means flaky. Diagnose first, then revise.
 
 ## Skill Frontmatter
 
@@ -216,7 +225,8 @@ Write the skill so a capable model behaves differently with it than without it:
 - **Description first.** Write it from user intent, not implementation: lead with the verbs users actually use ("create, edit, fix"), state the outcome, and name the sibling skill to use instead when the task is a near-miss (e.g. read-only review → `skill-evaluator`). A description that only restates the name never activates.
 - **One workflow per phase.** Separate create, review and edit into distinct workflows; a workflow that mixes phases activates unreliably. Every workflow states inputs, outputs and a done condition with evidence (a validation pass, a recorded test result, a before/after score).
 - **Gotchas over advice.** Prefer concrete corrections ("`validate .` fails; pass the directory name") to general advice ("validate carefully"). Keep gotchas in `SKILL.md`, where the agent reads them before hitting the situation.
-- **Progressive disclosure.** Keep `SKILL.md` to what the agent needs before acting; move depth to `references/` and point to it with read-when guidance. An unreferenced reference file is dead weight.
+- **Progressive disclosure.** Keep `SKILL.md` to what the agent needs before acting; move depth to `references/` and point to it with read-when guidance. An unreferenced reference file is dead weight. Keep references one level deep from `SKILL.md` — a reference that links to another reference buries the material. Give authored references over 100 lines a table of contents, since agents may preview them with partial reads; do not edit vendored upstream snapshots to add one.
+- **Baseline-delta.** Every skill is scored head-to-head against the same model with no skill loaded, so content the model already produces unaided is worth zero. Write "When A, do B, never C, verify D", scale output to input size, state stop-conditions, and verify load-bearing API claims by compiling or probing rather than trusting memory.
 
 Testing this skill: see `evals/evals.json`.
 
